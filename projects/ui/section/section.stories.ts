@@ -43,7 +43,6 @@ const meta: Meta<SectionArgs> = {
           '',
           '* A `section` with a heading inside is a named region for assistive technology.',
           '* Use `id` for in page links and keep titles unique.',
-          '* Bind `title` with `[title]` so no native tooltip attribute is rendered.',
         ].join('\n'),
       },
     },

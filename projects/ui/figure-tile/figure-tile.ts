@@ -8,7 +8,7 @@ import { Component, ViewEncapsulation, input } from '@angular/core';
   `,
   styleUrl: './figure-tile.css',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'jr-figure-tile' },
+  host: { class: 'jr-figure-tile', '[attr.value]': 'null' },
 })
 export class JrFigureTile {
   readonly value = input.required<string>();

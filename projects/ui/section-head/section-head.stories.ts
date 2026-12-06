@@ -34,7 +34,6 @@ const meta: Meta<HeadArgs> = {
           '',
           '* The title is a real heading with its text in the DOM, the canvas is `aria-hidden`.',
           '* Keep one `h1` per page and use `level` (2 to 6) to keep the outline in order.',
-          '* Bind `title` with `[title]` so no native tooltip attribute is rendered.',
         ].join('\n'),
       },
     },

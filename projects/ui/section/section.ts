@@ -11,7 +11,7 @@ import { JrSectionHead, type JrSectionHeadLevel } from '@joanroucoux/jr-ui/secti
   `,
   styleUrl: './section.css',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'jr-section' },
+  host: { class: 'jr-section', '[attr.title]': 'null' },
 })
 export class JrSection {
   readonly title = input.required<string>();

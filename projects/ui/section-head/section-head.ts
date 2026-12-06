@@ -29,7 +29,7 @@ export type JrSectionHeadLevel = 2 | 3 | 4 | 5 | 6;
   `,
   styleUrl: './section-head.css',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'jr-section-head' },
+  host: { class: 'jr-section-head', '[attr.title]': 'null' },
 })
 export class JrSectionHead {
   readonly title = input.required<string>();

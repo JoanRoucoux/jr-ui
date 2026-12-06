@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { LIB_ROOT, entryFiles, entryNames, readText, stripComments } from './guards.spec-helper';
 
 const STYLES = join(LIB_ROOT, 'styles');
-const PUBLIC_HOOKS = new Set(['--jr-glass-card-padding']);
+const PUBLIC_HOOKS: Record<string, string[]> = { 'glass-card': ['--jr-glass-card-padding'] };
 
 const declared = (css: string): Set<string> =>
   new Set([...stripComments(css).matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string));
@@ -26,7 +26,11 @@ describe('design tokens', () => {
       it(`declares every token used by ${entry}`, () => {
         const css = readText(file);
         const local = declared(css);
-        expect(used(css).filter((name) => !known.has(name) && !local.has(name) && !PUBLIC_HOOKS.has(name))).toEqual([]);
+        expect(
+          used(css).filter(
+            (name) => !known.has(name) && !local.has(name) && !(PUBLIC_HOOKS[entry] ?? []).includes(name),
+          ),
+        ).toEqual([]);
       });
     }
   }

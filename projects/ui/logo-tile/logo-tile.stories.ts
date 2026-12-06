@@ -65,7 +65,7 @@ export const Default: Story = {};
 export const Gallery: Story = {
   parameters: {
     layout: 'fullscreen',
-    a11y: { config: { rules: [{ id: 'color-contrast', selector: '.lt-orange', enabled: false }] } },
+    a11y: { config: { rules: [{ id: 'color-contrast', selector: '*:not(.lt-orange)' }] } },
   },
   render: () => ({
     props: { logo: LOGO },

@@ -17,4 +17,12 @@ describe('JrFigureTile', () => {
   it('should throw without the required inputs', async () => {
     await expect(render('<ul><li jr-figure-tile></li></ul>', { imports: [JrFigureTile] })).rejects.toThrow(/NG0950/);
   });
+
+  it('should not leak a static value attribute onto the host', async () => {
+    const { container } = await render('<ol><li jr-figure-tile value="2" label="teams"></li></ol>', {
+      imports: [JrFigureTile],
+    });
+    expect(container.querySelector('li')).not.toHaveAttribute('value');
+    expect(container.querySelector('b')).toHaveTextContent('2');
+  });
 });

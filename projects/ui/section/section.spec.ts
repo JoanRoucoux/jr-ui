@@ -27,4 +27,12 @@ describe('JrSection', () => {
   it('should throw without the required inputs', async () => {
     await expect(render('<section jr-section></section>', { imports: [JrSection] })).rejects.toThrow(/NG0950/);
   });
+
+  it('should not leak a static title attribute onto the host', async () => {
+    const { container } = await render('<section jr-section title="x" lede="L" [index]="1"></section>', {
+      imports: [JrSection],
+    });
+    expect(container.querySelector('section')).not.toHaveAttribute('title');
+    expect(container.querySelector('h2')).toHaveTextContent('x');
+  });
 });
