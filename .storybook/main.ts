@@ -11,6 +11,7 @@ const config: StorybookConfig = {
   },
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
+      build: { cssMinify: false },
       resolve: {
         alias: [
           {

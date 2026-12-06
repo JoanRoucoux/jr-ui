@@ -3,7 +3,19 @@ import { join } from 'node:path';
 import { LIB_ROOT, entryFiles, entryNames, readText, stripComments } from './guards.spec-helper';
 
 const STYLES = join(LIB_ROOT, 'styles');
-const PUBLIC_HOOKS: Record<string, string[]> = { 'glass-card': ['--jr-glass-card-padding'] };
+const PUBLIC_HOOKS: Record<string, string[]> = {
+  'glass-card': ['--jr-glass-card-padding'],
+  'lang-switch': [
+    '--jr-lang-switch-gap',
+    '--jr-lang-switch-decoration',
+    '--jr-lang-switch-radius',
+    '--jr-lang-switch-item-padding',
+    '--jr-lang-switch-hover',
+    '--jr-lang-switch-offset',
+    '--jr-lang-switch-opacity',
+    '--jr-lang-switch-divider',
+  ],
+};
 
 const declared = (css: string): Set<string> =>
   new Set([...stripComments(css).matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1] as string));

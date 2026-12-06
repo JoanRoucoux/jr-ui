@@ -1,0 +1,53 @@
+.jr-lang-switch {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--jr-lang-switch-gap, 12px);
+  margin: 0 0 0 var(--jr-lang-switch-offset, 0);
+  padding: 0;
+  border: 0;
+  border-left: var(--jr-lang-switch-divider, 0);
+  opacity: var(--jr-lang-switch-opacity, 1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: calc(1.25 / 0.875);
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.jr-lang-switch .jr-lang-switch__link {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  text-decoration: var(--jr-lang-switch-decoration, underline);
+  padding: var(--jr-lang-switch-item-padding, 0);
+  border-radius: var(--jr-lang-switch-radius, 0);
+  cursor: pointer;
+}
+
+.jr-lang-switch .jr-lang-switch__link:hover {
+  background: var(--jr-lang-switch-hover, transparent);
+}
+
+.jr-lang-switch span {
+  box-sizing: border-box;
+}
+
+.jr-lang-switch > span {
+  box-sizing: border-box;
+  padding: var(--jr-lang-switch-item-padding, 0);
+}
+
+.jr-lang-switch__sr {
+  box-sizing: border-box;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
