@@ -29,6 +29,7 @@ const meta: Meta<HeroArgs> = {
           '',
           '* Once per page, inside a fluid stage of variant `hero`.',
           '* Project two buttons through `data-slot="actions"`: write to me (solid) then the resume (glass dark, external).',
+          '* Project into the `actions` slot with `data-slot="actions"` on one element, or with `ngProjectAs="[data-slot=actions]"` on an `ng-container` to project several elements with no wrapper.',
           '',
           '#### When not to use',
           '',

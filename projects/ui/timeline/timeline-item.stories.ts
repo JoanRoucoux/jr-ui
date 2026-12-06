@@ -109,6 +109,7 @@ const meta: Meta<ItemArgs> = {
           '#### When to use',
           '',
           '* Inside a timeline, with the logo tile projected through `data-slot="logo"` and a distinct `id`.',
+          '* Project into the `logo` slot with `data-slot="logo"` on one element, or with `ngProjectAs="[data-slot=logo]"` on an `ng-container` to project several elements with no wrapper.',
           '* Leave `figures` out rather than passing an empty figure: the item then uses the solo layout.',
           '',
           '#### When not to use',

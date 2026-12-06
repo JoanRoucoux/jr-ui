@@ -40,6 +40,7 @@ const meta: Meta<ContactArgs> = {
           '',
           '* Inside a fluid stage of variant `contact`, followed by the footer bar.',
           '* Project the buttons through `data-slot="actions"`: the email (solid) then the profiles and the resume (glass dark, external).',
+          '* Project into the `actions` slot with `data-slot="actions"` on one element, or with `ngProjectAs="[data-slot=actions]"` on an `ng-container` to project several elements with no wrapper.',
           '',
           '#### When not to use',
           '',

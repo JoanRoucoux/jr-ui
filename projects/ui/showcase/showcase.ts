@@ -70,9 +70,9 @@ export type JrShowcaseScreen = {
               role="tab"
               type="button"
               [attr.aria-controls]="panelId()"
-              [attr.aria-selected]="item.id === current() ? 'true' : 'false'"
+              [attr.aria-selected]="item.id === activeId() ? 'true' : 'false'"
               [id]="id() + '-tab-' + item.id"
-              [tabindex]="item.id === current() ? 0 : -1"
+              [tabindex]="item.id === activeId() ? 0 : -1"
               (click)="current.set(item.id)"
               (keydown)="onTabKeydown($event)"
             >
@@ -152,6 +152,7 @@ export class JrShowcase {
     ),
   );
   protected readonly screen = computed(() => this.screens()[this.index()]);
+  protected readonly activeId = computed(() => this.screen()?.id);
 
   protected onTabKeydown(event: KeyboardEvent): void {
     const screens = this.screens();

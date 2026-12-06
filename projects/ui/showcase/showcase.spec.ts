@@ -82,6 +82,29 @@ describe('JrShowcase', () => {
     expect(container.querySelector('.jr-showcase__panel')).toHaveAttribute('aria-labelledby', 'demo-tab-b');
   });
 
+  it('should fall back to the first screen for an unknown defaultScreen', async () => {
+    const { container } = await mount('defaultScreen="nope"');
+    const [first, second] = tabs(container);
+    expect(first).toHaveAttribute('aria-selected', 'true');
+    expect(first).toHaveAttribute('tabindex', '0');
+    expect(second).toHaveAttribute('aria-selected', 'false');
+    expect(second).toHaveAttribute('tabindex', '-1');
+    expect(container.querySelector('.jr-showcase__panel')).toHaveAttribute('aria-labelledby', 'demo-tab-a');
+  });
+
+  it('should reset the current screen when defaultScreen changes', async () => {
+    const { container, fixture } = await render(
+      '<jr-showcase id="demo" title="Demo" mark="mark.svg" description="About" screensLabel="Screens" url="u" [techs]="techs" [links]="links" [screens]="screens" [defaultScreen]="start" />',
+      { imports: [JrShowcase], componentProperties: { techs, links, screens, start: 'a' } },
+    );
+    await userEvent.click(tabs(container)[2]!);
+    expect(tabs(container)[2]).toHaveAttribute('aria-selected', 'true');
+    (fixture.componentInstance as { start: string }).start = 'b';
+    fixture.detectChanges();
+    expect(tabs(container)[1]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs(container)[2]).toHaveAttribute('aria-selected', 'false');
+  });
+
   it('should select a screen on click', async () => {
     const { container } = await mount();
     await userEvent.click(tabs(container)[2]!);

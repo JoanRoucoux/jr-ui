@@ -42,6 +42,19 @@ describe('JrHeroIntro', () => {
     expect(container.querySelector('div')!.children).toHaveLength(5);
   });
 
+  it('should expose the children the entrance animation targets', async () => {
+    const { container } = await mount('[badge]="badge"');
+    const children = Array.from(container.querySelector('div')!.children);
+    expect(children.map((child) => child.className.split(' ')[0])).toEqual([
+      'jr-badge',
+      'jr-hero-intro__name',
+      'jr-hero-intro__role',
+      'jr-hero-intro__pitch',
+      'jr-hero-intro__actions',
+    ]);
+    expect(container.querySelector('div')).toHaveClass('jr-hero-intro');
+  });
+
   it('should throw without the required inputs', async () => {
     await expect(render('<div jr-hero-intro></div>', { imports: [JrHeroIntro] })).rejects.toThrow(/NG0950/);
   });

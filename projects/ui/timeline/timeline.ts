@@ -27,46 +27,81 @@ export type JrTimelineItemFigure = {
 export class JrTimeline {}
 
 @Component({
+  selector: 'div[jr-timeline-item-main]',
+  imports: [JrTechList, NgTemplateOutlet],
+  template: `
+    @switch (level()) {
+      @case (2) {
+        <h2 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h2>
+      }
+      @case (4) {
+        <h4 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h4>
+      }
+      @case (5) {
+        <h5 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h5>
+      }
+      @case (6) {
+        <h6 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h6>
+      }
+      @default {
+        <h3 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h3>
+      }
+    }
+    <p class="jr-timeline-item__issuer">{{ issuer() }}</p>
+    <p class="jr-timeline-item__date">{{ date() }}</p>
+    @if (points().length > 0) {
+      <ng-container *ngTemplateOutlet="list; context: { $implicit: points() }" />
+    }
+    @if (details(); as extra) {
+      <details class="jr-timeline-item__details">
+        <summary class="jr-timeline-item__summary" [attr.aria-describedby]="titleId()">{{ extra.label }}</summary>
+        <ng-container *ngTemplateOutlet="list; context: { $implicit: extra.points }" />
+      </details>
+    }
+    @if (techs().length > 0) {
+      <div class="jr-timeline-item__techs">
+        <ul jr-tech-list size="sm" [items]="techs()"></ul>
+      </div>
+    }
+    <ng-template #list let-points>
+      <ul class="jr-timeline-item__points">
+        @for (point of points; track $index) {
+          <li class="jr-timeline-item__point">{{ point }}</li>
+        }
+      </ul>
+    </ng-template>
+  `,
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'jr-timeline-item__main', '[attr.role]': 'null' },
+})
+export class JrTimelineItemMain {
+  readonly titleId = input.required<string>();
+  readonly level = input.required<JrTimelineItemLevel>();
+  readonly role = input.required<string>();
+  readonly issuer = input.required<string>();
+  readonly date = input.required<string>();
+  readonly points = input.required<string[]>();
+  readonly details = input<JrTimelineItemDetails>();
+  readonly techs = input.required<JrTechListItem[]>();
+}
+
+@Component({
   selector: 'li[jr-timeline-item]',
-  imports: [JrFigureTile, JrGlassCard, JrTechList, NgTemplateOutlet],
+  imports: [JrFigureTile, JrGlassCard, JrTimelineItemMain],
   template: `
     <ng-content select="[data-slot=logo]" />
     <article class="jr-timeline-item__card" jr-glass-card>
-      <div class="jr-timeline-item__main">
-        @switch (level()) {
-          @case (2) {
-            <h2 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h2>
-          }
-          @case (4) {
-            <h4 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h4>
-          }
-          @case (5) {
-            <h5 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h5>
-          }
-          @case (6) {
-            <h6 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h6>
-          }
-          @default {
-            <h3 class="jr-timeline-item__role" [id]="titleId()">{{ role() }}</h3>
-          }
-        }
-        <p class="jr-timeline-item__issuer">{{ issuer() }}</p>
-        <p class="jr-timeline-item__date">{{ date() }}</p>
-        @if (points().length > 0) {
-          <ng-container *ngTemplateOutlet="list; context: { $implicit: points() }" />
-        }
-        @if (details(); as extra) {
-          <details class="jr-timeline-item__details">
-            <summary class="jr-timeline-item__summary" [attr.aria-describedby]="titleId()">{{ extra.label }}</summary>
-            <ng-container *ngTemplateOutlet="list; context: { $implicit: extra.points }" />
-          </details>
-        }
-        @if (techs().length > 0) {
-          <div class="jr-timeline-item__techs">
-            <ul jr-tech-list size="sm" [items]="techs()"></ul>
-          </div>
-        }
-      </div>
+      <div
+        jr-timeline-item-main
+        [date]="date()"
+        [details]="details()"
+        [issuer]="issuer()"
+        [level]="level()"
+        [points]="points()"
+        [role]="role()"
+        [techs]="techs()"
+        [titleId]="titleId()"
+      ></div>
       @if (!solo()) {
         <ul class="jr-timeline-item__figures">
           @for (figure of figures(); track $index) {
@@ -75,13 +110,6 @@ export class JrTimeline {}
         </ul>
       }
     </article>
-    <ng-template #list let-points>
-      <ul class="jr-timeline-item__points">
-        @for (point of points; track $index) {
-          <li class="jr-timeline-item__point">{{ point }}</li>
-        }
-      </ul>
-    </ng-template>
   `,
   encapsulation: ViewEncapsulation.None,
   host: { '[class]': 'classes()', '[attr.id]': 'null', '[attr.role]': 'null' },
