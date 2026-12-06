@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Fluid" />
+
+# Fluid
+
+The fluid is one WebGL shader: blue and magenta ribbons on black. It is the identity of the dark side.
+
+## Where it lives
+
+- `JrFluidBackdrop` (`edge` 1 or -1): the background of the hero and the contact, with a wave at its edge.
+- `JrFluidStage`: the dark block (`hero` or `contact` variant) that wraps a backdrop, a text scrim and a container.
+- `JrFluidText`: the letters of every section title, blurred at 12% of the font size with sharp outlines.
+- `JrFluidHalo`: soft halos fixed behind the page at 38% opacity, so the glass has a color to pick up. No shape may be
+  readable in them.
+
+All surfaces of a screen draw from one shared WebGL context and one animation loop, and only while they intersect the
+viewport. The loop starts with its first surface and stops (no pending animation frame, observer and listeners
+removed) when the last one is destroyed. Each backdrop loses its own WebGL context on destroy.
+
+## States
+
+- `data-fluid="pending"`: before the first frame, same look as `flat`.
+- `data-fluid="live"`: the canvas is drawn.
+- `data-fluid="flat"`: no WebGL or a lost context. Background `--surface-fluid`, titles in plain `--text-primary`.
+- Reduced motion: exactly one frame, then nothing moves.
+
+## Tokens
+
+`--surface-fluid`, `--scrim-hero-core`, `--scrim-hero-edge`, `--scrim-contact-core`, `--scrim-contact-edge` (the text
+scrims), `--halo-blue`, `--halo-magenta`, `--halo-blue-low`, `--halo-violet`.
+
+## Do
+
+- Put content on the fluid inside a scrim and white text.
+
+## Don't
+
+- Use a pastel fluid.
+- Fill huge skill words with it.
+- Leave a long fade between the dark and light sides: the edge is a sharp wave.

@@ -1,0 +1,61 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository. See the [README](README.md) for the overview.
+
+## Project
+
+`@joanroucoux/jr-ui`: Angular 22 component library (`projects/ui`, standalone components, signals, prefix `jr`) developed and documented through Storybook, deployed to GitHub Pages (https://joanroucoux.github.io/jr-ui/). There is no application: Storybook is the only dev surface.
+
+Package manager: **pnpm** (version pinned in the `packageManager` field of package.json). Node 24 (`.nvmrc`).
+
+## Commands
+
+| Command                    | Purpose                                      |
+| -------------------------- | -------------------------------------------- |
+| `pnpm install`             | Install dependencies                         |
+| `pnpm start`               | Storybook dev server (http://localhost:6006) |
+| `pnpm run test:coverage`   | Unit tests with coverage                     |
+| `pnpm run test:storybook`  | Storybook story tests in Chromium            |
+| `pnpm run lint`            | ESLint and Sheriff boundaries                |
+| `pnpm run format:check`    | Prettier                                     |
+| `pnpm run build`           | Library build into `dist/ui`                 |
+| `pnpm run build-storybook` | Static Storybook into `storybook-static`     |
+
+## Layout
+
+- One folder per entry under `projects/ui/<entry>/`: `ng-package.json` (`{ "lib": { "entryFile": "index.ts" } }`), `index.ts`, `<entry>.ts`, `<entry>.css`, `<entry>.spec.ts`, `<entry>.stories.ts`.
+- `projects/ui/src/public-api.ts` exports nothing. Consumers import `@joanroucoux/jr-ui/<entry>`.
+- Cross-entry imports go through `@joanroucoux/jr-ui/<entry>` (tsconfig `paths`), never `../`. Sheriff enforces it: `sheriff.config.ts` allows an entry to import another only through a line in `depRules`, added by the change that creates the import.
+- `projects/ui/styles`: `tokens.css` (tokens then the type scale), `base.css` (foundations), `fonts.css` and `fonts/` (woff2 files with their OFL texts). Shipped as ng-packagr assets.
+- `projects/ui/docs`: the MDX foundation pages.
+
+## Conventions
+
+- Class `Jr<Name>`, standalone, signal `input()`, `input.required()` and `model()` only, no decorators, `ViewEncapsulation.None`, `styleUrl: './<entry>.css'`, default change detection.
+- Attribute selector on the element the reference renders as its root, root classes through `host: { '[class]': 'classes()' }`.
+- `<entry>.css` is the byte for byte concatenation of the design system stylesheets of that entry. Prettier ignores it (`.prettierignore`). Never edit it by hand to restyle.
+- Library styles read only tokens that exist in `styles/tokens.css` or `styles/base.css`.
+- No site copy in library code: no French text, person, company or product name, or route outside `*.stories.ts`, `*.spec.ts` and `docs/`.
+- SSR safe: no `window`, `document`, `matchMedia` or WebGL access outside `afterNextRender` or a browser platform check.
+- `console` is forbidden (ESLint).
+- No comments in code, CSS or configuration.
+- Docs use ASCII punctuation only and never join two clauses with a dash.
+
+## Guards
+
+Three specs in `projects/ui/src` fail the unit run on a violation:
+
+- `css-scope.spec.ts`: every class starts with `jr-`, every selector starts with a class compound, every block belongs to a component class exported by its entry (`jr-glass` and `jr-glass-dark` are shared from `base.css`).
+- `tokens-use.spec.ts`: every `var(--x)` in component CSS and `base.css` is declared in `tokens.css` or `base.css`.
+- `no-copy.spec.ts`: no non-ASCII character and none of the forbidden words in library `.ts` and `.css` files.
+
+## Testing
+
+- Unit: Vitest through `ng test`, coverage thresholds 85 statements, 80 branches, 70 functions, 85 lines, stories excluded (set to 0 in `angular.json` until the first component lands).
+- Storybook: every story runs in Chromium through the Vitest addon with `a11y.test: 'error'` and a focus ring guard (`.storybook/vitest.setup.ts`).
+
+## Gotchas
+
+- `styles/tokens.css` repeats the three `@font-face` rules of the design system tokens, with paths relative to `styles/`. They sit next to `fonts.css`, which declares the same faces.
+- `test:storybook` passes with no story files until the first entry lands.
+- pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.

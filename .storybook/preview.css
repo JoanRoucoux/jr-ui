@@ -1,0 +1,10 @@
+@import '../projects/ui/styles/tokens.css';
+@import '../projects/ui/styles/base.css';
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+}
