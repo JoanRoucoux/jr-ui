@@ -51,11 +51,11 @@ Three specs in `projects/ui/src` fail the unit run on a violation:
 
 ## Testing
 
-- Unit: Vitest through `ng test`, coverage thresholds 85 statements, 80 branches, 70 functions, 85 lines, stories excluded (set to 0 in `angular.json` until the first component lands).
+- Unit: Vitest through `ng test`, coverage thresholds 85 statements, 80 branches, 70 functions, 85 lines, stories excluded (set to 0 in `angular.json` until the components land).
 - Storybook: every story runs in Chromium through the Vitest addon with `a11y.test: 'error'` and a focus ring guard (`.storybook/vitest.setup.ts`).
 
 ## Gotchas
 
 - `styles/tokens.css` declares no `@font-face`: `fonts.css` owns the font faces, so importing `tokens.css` alone downloads no font.
-- `test:storybook` passes with no story files until the first entry lands.
+- `.storybook/preview.css` sets only the body margin and background, like the design system previews: a font or color there would change inherited values and break the parity harness.
 - pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.

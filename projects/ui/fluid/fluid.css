@@ -1,0 +1,127 @@
+.jr-fluid-backdrop {
+  box-sizing: border-box;
+  line-height: 1;
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--surface-fluid);
+  pointer-events: none;
+}
+
+.jr-fluid-backdrop__canvas {
+  box-sizing: border-box;
+  line-height: 1;
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% + 60px);
+  max-width: none;
+  visibility: hidden;
+}
+
+.jr-fluid-backdrop[data-edge='1'] .jr-fluid-backdrop__canvas {
+  top: 0;
+}
+
+.jr-fluid-backdrop[data-edge='-1'] .jr-fluid-backdrop__canvas {
+  bottom: 0;
+}
+
+.jr-fluid-backdrop[data-fluid='live'] {
+  background: none;
+}
+
+.jr-fluid-backdrop[data-fluid='live'][data-edge='1'] {
+  bottom: -60px;
+}
+
+.jr-fluid-backdrop[data-fluid='live'][data-edge='-1'] {
+  top: -60px;
+}
+
+.jr-fluid-backdrop[data-fluid='live'] .jr-fluid-backdrop__canvas {
+  height: 100%;
+  visibility: visible;
+}
+.jr-fluid-halo {
+  box-sizing: border-box;
+  line-height: 1;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 46% at 90% 16%, var(--halo-blue), transparent 70%),
+    radial-gradient(36% 44% at 4% 62%, var(--halo-magenta), transparent 70%),
+    radial-gradient(34% 38% at 58% 104%, var(--halo-blue-low), transparent 70%),
+    radial-gradient(26% 30% at 36% 30%, var(--halo-violet), transparent 70%);
+}
+
+.jr-fluid-halo--contained {
+  position: absolute;
+}
+
+.jr-fluid-halo__canvas {
+  box-sizing: border-box;
+  line-height: 1;
+  display: none;
+  position: absolute;
+  left: 45%;
+  top: 45%;
+  width: 10%;
+  height: 10%;
+  max-width: none;
+  transform: scale(13);
+  filter: blur(12px) saturate(1.2);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.jr-fluid-halo[data-fluid='live'] {
+  background: none;
+}
+
+.jr-fluid-halo[data-fluid='live'] .jr-fluid-halo__canvas {
+  display: block;
+}
+.jr-fluid-text.jr-fluid-text {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 96;
+  text-align: inherit;
+  color: var(--text-primary);
+}
+
+.jr-fluid-text.jr-fluid-text.jr-fluid-text--on {
+  color: transparent;
+}
+
+.jr-fluid-text__canvas {
+  box-sizing: border-box;
+  position: absolute;
+  display: block;
+  inset: -0.2em 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100% + 0.4em);
+  pointer-events: none;
+}
