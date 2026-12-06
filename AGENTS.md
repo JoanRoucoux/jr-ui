@@ -56,6 +56,6 @@ Three specs in `projects/ui/src` fail the unit run on a violation:
 
 ## Gotchas
 
-- `styles/tokens.css` repeats the three `@font-face` rules of the design system tokens, with paths relative to `styles/`. They sit next to `fonts.css`, which declares the same faces.
+- `styles/tokens.css` declares no `@font-face`: `fonts.css` owns the font faces, so importing `tokens.css` alone downloads no font.
 - `test:storybook` passes with no story files until the first entry lands.
 - pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.

@@ -15,8 +15,11 @@ const SHARED_BLOCKS = new Set(['jr-glass', 'jr-glass-dark']);
 describe('component CSS scope', () => {
   const entries = entryNames();
 
-  it('finds the entries', () => {
-    expect(Array.isArray(entries)).toBe(true);
+  it('reads selectors through media queries and skips keyframes', () => {
+    const css = '.jr-a { x: 1; } @media (min-width: 1px) { .jr-b, .jr-c .d { y: 2; } } @keyframes k { from { a: 1; } }';
+    expect(extractSelectors(css).flatMap(selectorList)).toEqual(['.jr-a', '.jr-b', '.jr-c .d']);
+    expect(firstCompound('.jr-c > .d')).toBe('.jr-c');
+    expect(blockOf('jr-card__title--big')).toBe('jr-card');
   });
 
   for (const entry of entries) {
