@@ -38,4 +38,8 @@ describe('JrTechList', () => {
     expect(container.querySelector('ul')!.className).toBe('jr-tech-list jr-tech-list--sm');
     expect(container.querySelectorAll('.jr-tech-badge--sm')).toHaveLength(2);
   });
+
+  it('should throw without the required items input', async () => {
+    await expect(render('<ul jr-tech-list></ul>', { imports: [JrTechList] })).rejects.toThrow(/NG0950/);
+  });
 });

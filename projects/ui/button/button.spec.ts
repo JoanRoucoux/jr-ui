@@ -58,4 +58,10 @@ describe('JrButton', () => {
     expect(button).toHaveClass('extra', 'jr-button');
     expect(button).toHaveAttribute('type', 'submit');
   });
+
+  it('should show the icon without a label when external has no newTabLabel', async () => {
+    const { container } = await mount('<a jr-button [external]="true" href="#a">Docs</a>');
+    expect(container.querySelector('svg')).not.toBeNull();
+    expect(container.querySelector('.jr-external-icon__label')).toBeNull();
+  });
 });

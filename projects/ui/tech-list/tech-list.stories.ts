@@ -1,11 +1,11 @@
-import type { JrTechBadgeSize } from '@joanroucoux/jr-ui/tech-badge';
+import type { JrTechBadgeSize, JrTechIcon } from '@joanroucoux/jr-ui/tech-badge';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
 
 import { JrTechList, type JrTechListItem } from './tech-list';
 
 type ListArgs = { items: JrTechListItem[]; size: JrTechBadgeSize; markCore: boolean };
 
-const TECH: Record<string, [string, string?]> = {
+const TECH: Record<string, [string, JrTechIcon?]> = {
   angular: ['Angular', 'angular'],
   typescript: ['TypeScript', 'typescript'],
   react: ['React', 'react'],
@@ -60,7 +60,7 @@ const items = (ids: string[], markCore: boolean): JrTechListItem[] =>
   ids.map((id) => ({
     id,
     label: TECH[id]![0],
-    icon: TECH[id]![1] as JrTechListItem['icon'],
+    icon: TECH[id]![1],
     core: markCore && CORE.includes(id),
   }));
 

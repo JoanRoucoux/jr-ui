@@ -7,8 +7,8 @@ export type JrTechBadgeSize = 'md' | 'sm';
 @Component({
   selector: 'span[jr-tech-badge]',
   template: `
-    @if (src(); as src) {
-      <img alt="" class="jr-tech-badge__icon" height="17" width="17" [src]="src" />
+    @if (src(); as url) {
+      <img alt="" class="jr-tech-badge__icon" height="17" width="17" [src]="url" />
     }
     <ng-content />
   `,

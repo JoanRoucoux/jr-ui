@@ -40,4 +40,8 @@ describe('JrLinkRow', () => {
     const { container } = await mount({ links: [], newTabLabel: undefined });
     expect(container.querySelectorAll('a')).toHaveLength(0);
   });
+
+  it('should throw without the required links input', async () => {
+    await expect(render('<p jr-link-row></p>', { imports: [JrLinkRow] })).rejects.toThrow(/NG0950/);
+  });
 });

@@ -25,7 +25,7 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 
 - One folder per entry under `projects/ui/<entry>/`: `ng-package.json` (`{ "lib": { "entryFile": "index.ts" } }`), `index.ts`, `<entry>.ts`, `<entry>.css`, `<entry>.spec.ts`, `<entry>.stories.ts`.
 - `projects/ui/src/public-api.ts` exports nothing. Consumers import `@joanroucoux/jr-ui/<entry>`.
-- Cross-entry imports go through `@joanroucoux/jr-ui/<entry>` (tsconfig `paths`), never `../`. Sheriff enforces it: `sheriff.config.ts` allows an entry to import another only through a line in `depRules`, added by the change that creates the import.
+- Cross-entry imports go through `@joanroucoux/jr-ui/<entry>` (tsconfig `paths`), never `../`. Sheriff enforces it: `sheriff.config.ts` allows an entry to import another only through a line in `depRules`, added by the change that creates the import. Stories may import any entry (ESLint turns the dependency rule off for `*.stories.ts`); production imports follow Sheriff.
 - `projects/ui/styles`: `tokens.css` (tokens then the type scale), `base.css` (foundations), `fonts.css` and `fonts/` (woff2 files with their OFL texts). Shipped as ng-packagr assets.
 - `projects/ui/docs`: the MDX foundation pages.
 

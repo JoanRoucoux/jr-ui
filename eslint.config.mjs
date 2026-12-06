@@ -60,6 +60,10 @@ export default defineConfig([
     extends: [sheriff.configs.all],
   },
   {
+    files: ['**/*.stories.ts'],
+    rules: { '@softarc/sheriff/dependency-rule': 'off' },
+  },
+  {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
