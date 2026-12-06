@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { type Mock, vi } from 'vitest';
 
+import { FluidLoop } from './internal/loop';
+
 export type Env = {
   runFrame: (ms: number) => void;
   pending: () => number;
@@ -16,9 +18,32 @@ export const stubEnv = (options: { webgl?: boolean; context2d?: boolean; reduced
   const frames = new Map<number, FrameRequestCallback>();
   const owned = new Set<number>();
   let next = 1;
+  let inLoop = false;
+  const inside = <T>(run: () => T): T => {
+    const before = inLoop;
+    inLoop = true;
+    try {
+      return run();
+    } finally {
+      inLoop = before;
+    }
+  };
+  const add = FluidLoop.prototype.add;
+  vi.spyOn(FluidLoop.prototype, 'add').mockImplementation(function (this: FluidLoop, layer) {
+    const draw = (seconds: number): void => {
+      const before = inLoop;
+      inLoop = false;
+      try {
+        layer.draw(seconds);
+      } finally {
+        inLoop = before;
+      }
+    };
+    return inside(() => add.call(this, { element: layer.element, draw }));
+  });
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
     frames.set(next, callback);
-    if (new Error().stack?.includes('internal/loop')) {
+    if (inLoop) {
       owned.add(next);
     }
     return next++;
@@ -85,9 +110,9 @@ export const stubEnv = (options: { webgl?: boolean; context2d?: boolean; reduced
   vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
 
   const runFrame = (ms: number): void => {
-    const pending = [...frames.values()];
+    const pending = [...frames.entries()];
     frames.clear();
-    pending.forEach((callback) => callback(ms));
+    pending.forEach(([id, callback]) => (owned.has(id) ? inside(() => callback(ms)) : callback(ms)));
   };
   return {
     runFrame,

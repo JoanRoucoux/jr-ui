@@ -47,11 +47,12 @@ export const createFluidSurface = (canvas: HTMLCanvasElement, onLost: () => void
   const wave = gl.getUniformLocation(program, 'W');
 
   let disposed = false;
-  canvas.addEventListener('webglcontextlost', () => {
+  const onContextLost = (): void => {
     if (!disposed) {
       onLost();
     }
-  });
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost);
 
   return {
     draw(width, height, { seconds, edge = 0, light: isLight = false, scale = 1 }) {
@@ -67,6 +68,7 @@ export const createFluidSurface = (canvas: HTMLCanvasElement, onLost: () => void
         return;
       }
       disposed = true;
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };

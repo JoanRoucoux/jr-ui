@@ -6,21 +6,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { JrFluidBackdrop, JrFluidHalo, JrFluidText } from './fluid';
 import { resetEnv } from './fluid.spec-helper';
+import { FluidLoop } from './internal/loop';
 
 afterEach(resetEnv);
 
 describe('server render', () => {
   it('should render the three components in the pending state and touch no browser API', async () => {
     const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext');
-    const loopFrames: number[] = [];
+    const add = vi.spyOn(FluidLoop.prototype, 'add');
     const observer = vi.fn();
     const media = vi.fn();
-    vi.stubGlobal('requestAnimationFrame', () => {
-      if (new Error().stack?.includes('internal/loop')) {
-        loopFrames.push(1);
-      }
-      return 0;
-    });
     vi.stubGlobal('IntersectionObserver', observer);
     vi.stubGlobal('matchMedia', media);
 
@@ -41,7 +36,7 @@ describe('server render', () => {
 
     expect(html.match(/data-fluid="pending"/g)).toHaveLength(3);
     expect(getContext).not.toHaveBeenCalled();
-    expect(loopFrames).toEqual([]);
+    expect(add).not.toHaveBeenCalled();
     expect(observer).not.toHaveBeenCalled();
     expect(media).not.toHaveBeenCalled();
   });

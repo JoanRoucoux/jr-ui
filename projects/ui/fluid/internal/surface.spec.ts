@@ -120,11 +120,14 @@ describe('createFluidSurface', () => {
   it('should lose its context once on dispose and not report it', () => {
     const onLost = vi.fn();
     const { surface, canvas, loseContext } = fakeSurface(onLost);
+    const removeListener = vi.spyOn(canvas, 'removeEventListener');
     surface!.dispose();
     surface!.dispose();
     canvas.dispatchEvent(new Event('webglcontextlost'));
     expect(loseContext).toHaveBeenCalledTimes(1);
     expect(onLost).not.toHaveBeenCalled();
+    expect(removeListener).toHaveBeenCalledTimes(1);
+    expect(removeListener).toHaveBeenCalledWith('webglcontextlost', expect.any(Function));
   });
 
   it('should dispose without the lose context extension', () => {
