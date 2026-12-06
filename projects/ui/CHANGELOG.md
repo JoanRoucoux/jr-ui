@@ -2,4 +2,4 @@
 
 ## 0.1.0
 
-- Initial release: the workspace, the styles package (tokens, base, fonts) and the documentation pages.
+- Initial release: 31 components ported from the joanroucoux.fr design system, with the tokens, base and fonts style sheets.
