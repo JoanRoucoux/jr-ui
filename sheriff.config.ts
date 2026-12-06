@@ -15,6 +15,13 @@ export const config: SheriffConfig = {
     'component:section': ['component:section-head'],
     'component:section-head': ['component:fluid'],
     'component:fluid-stage': ['component:fluid'],
+    'component:project-card': ['component:glass-card', 'component:link-row', 'component:tech-list'],
+    'component:certification-card': ['component:external-icon', 'component:glass-card'],
+    'component:article-list': ['component:glass-card', 'component:tech-list', 'component:text-link'],
+    'component:skill-rows': ['component:glass-card', 'component:tech-list'],
+    'component:timeline': ['component:figure-tile', 'component:glass-card', 'component:tech-list'],
+    'component:showcase': ['component:glass-card', 'component:link-row', 'component:tech-list'],
+    'component:hero-intro': ['component:badge'],
     'component:*': [],
   },
 };

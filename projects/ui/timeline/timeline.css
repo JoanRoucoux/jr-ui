@@ -1,0 +1,187 @@
+.jr-timeline {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-timeline-item {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 35px;
+  top: 36px;
+  bottom: calc(-36px - var(--card-gap));
+  width: 2px;
+  background: var(--line-timeline);
+}
+
+.jr-timeline-item .jr-timeline-item__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: var(--space-5);
+}
+
+.jr-timeline-item.jr-timeline-item--solo .jr-timeline-item__card {
+  grid-template-columns: 1fr;
+}
+
+.jr-timeline-item .jr-timeline-item__main {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.jr-timeline-item .jr-timeline-item__role {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--t-h3-weight);
+  line-height: var(--t-h3-lh);
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 96;
+  color: var(--text-primary);
+}
+
+.jr-timeline-item .jr-timeline-item__issuer {
+  box-sizing: border-box;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: normal;
+  color: var(--text-primary);
+}
+
+.jr-timeline-item .jr-timeline-item__date {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: var(--t-small-weight);
+  line-height: var(--t-small-lh);
+  letter-spacing: normal;
+  color: var(--text-secondary);
+}
+
+.jr-timeline-item .jr-timeline-item__points {
+  box-sizing: border-box;
+  max-width: 64ch;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-timeline-item .jr-timeline-item__point {
+  position: relative;
+  box-sizing: border-box;
+  margin: 6px 0 0;
+  padding: 0 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  color: var(--text-primary);
+  list-style: none;
+}
+
+.jr-timeline-item .jr-timeline-item__point::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.jr-timeline-item .jr-timeline-item__details {
+  box-sizing: border-box;
+  display: block;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.jr-timeline-item .jr-timeline-item__details .jr-timeline-item__points {
+  margin-top: var(--space-1);
+}
+
+.jr-timeline-item .jr-timeline-item__summary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 0 solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.jr-timeline-item .jr-timeline-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.jr-timeline-item .jr-timeline-item__summary::after {
+  content: '+';
+}
+
+.jr-timeline-item .jr-timeline-item__details[open] > .jr-timeline-item__summary::after {
+  content: '\2212';
+}
+
+.jr-timeline-item .jr-timeline-item__techs {
+  box-sizing: border-box;
+  display: block;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.jr-timeline-item .jr-timeline-item__figures {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .jr-timeline-item .jr-timeline-item__card {
+    grid-template-columns: 1fr;
+  }
+
+  .jr-timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .jr-timeline-item:not(:last-child)::before {
+    display: none;
+  }
+}

@@ -1,0 +1,32 @@
+.jr-project-card .jr-project-card__title {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--t-h3-weight);
+  line-height: var(--t-h3-lh);
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 96;
+  color: var(--text-primary);
+}
+
+.jr-project-card .jr-project-card__description {
+  box-sizing: border-box;
+  max-width: 50ch;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-lh);
+  letter-spacing: normal;
+  color: var(--text-secondary);
+}
+
+.jr-project-card .jr-project-card__techs {
+  box-sizing: border-box;
+  display: block;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
