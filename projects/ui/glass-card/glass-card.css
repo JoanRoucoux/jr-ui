@@ -1,0 +1,29 @@
+.jr-glass-card {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--jr-glass-card-padding, var(--card-pad));
+  border-radius: var(--radius-m);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-lh);
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.jr-glass-card.jr-glass-card--l {
+  border-radius: var(--radius-l);
+}
+
+.jr-glass-card.jr-glass-card--compact {
+  padding: var(--jr-glass-card-padding, var(--space-3));
+}
+
+.jr-glass-card.jr-glass-card--rows {
+  padding: var(--jr-glass-card-padding, var(--space-1) var(--card-pad));
+}
+
+.jr-glass-card.jr-glass-card--none {
+  padding: var(--jr-glass-card-padding, 0);
+}

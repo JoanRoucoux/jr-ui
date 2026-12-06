@@ -1,0 +1,21 @@
+import { Component, ViewEncapsulation, input } from '@angular/core';
+
+import { JrSectionHead, type JrSectionHeadLevel } from '@joanroucoux/jr-ui/section-head';
+
+@Component({
+  selector: 'section[jr-section]',
+  imports: [JrSectionHead],
+  template: `
+    <div jr-section-head [index]="index()" [lede]="lede()" [level]="level()" [title]="title()"></div>
+    <ng-content />
+  `,
+  styleUrl: './section.css',
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'jr-section' },
+})
+export class JrSection {
+  readonly title = input.required<string>();
+  readonly lede = input.required<string>();
+  readonly index = input.required<number>();
+  readonly level = input<JrSectionHeadLevel>(2);
+}

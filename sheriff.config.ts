@@ -12,6 +12,9 @@ export const config: SheriffConfig = {
     'component:text-link': ['component:external-icon'],
     'component:link-row': ['component:text-link'],
     'component:tech-list': ['component:tech-badge'],
+    'component:section': ['component:section-head'],
+    'component:section-head': ['component:fluid'],
+    'component:fluid-stage': ['component:fluid'],
     'component:*': [],
   },
 };

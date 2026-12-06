@@ -1,0 +1,6 @@
+.jr-container {
+  box-sizing: border-box;
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0;
+}

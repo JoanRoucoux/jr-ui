@@ -1,0 +1,59 @@
+.jr-fluid-stage {
+  --jr-stage-wave: 124px;
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  margin: 0;
+  color: var(--text-on-fluid);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-lh);
+  letter-spacing: normal;
+}
+
+@media (max-width: 1000px) {
+  .jr-fluid-stage {
+    --jr-stage-wave: 236px;
+  }
+}
+
+@media (max-width: 360px) {
+  .jr-fluid-stage {
+    --jr-stage-wave: 264px;
+  }
+}
+
+.jr-fluid-stage.jr-fluid-stage--hero {
+  padding: 168px var(--gutter) calc(var(--space-6) + var(--jr-stage-wave) / 2);
+}
+
+.jr-fluid-stage.jr-fluid-stage--contact {
+  padding: 168px var(--gutter) var(--space-3);
+}
+
+.jr-fluid-stage__scrim {
+  box-sizing: border-box;
+  position: absolute;
+}
+
+.jr-fluid-stage--hero .jr-fluid-stage__scrim {
+  inset: 24px 4% auto 4%;
+  height: 640px;
+  background: radial-gradient(ellipse closest-side, var(--scrim-hero-core), var(--scrim-hero-edge) 60%, transparent);
+}
+
+.jr-fluid-stage--contact .jr-fluid-stage__scrim {
+  inset: 48px 4% 160px 4%;
+  background: radial-gradient(ellipse closest-side, var(--scrim-contact-core), var(--scrim-contact-edge) 60%, transparent);
+}
+
+.jr-fluid-stage__inner {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}

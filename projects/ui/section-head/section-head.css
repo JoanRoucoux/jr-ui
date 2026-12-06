@@ -1,0 +1,21 @@
+.jr-section-head {
+  box-sizing: border-box;
+  display: block;
+  margin: 0 0 var(--head-gap);
+  padding: 0;
+  text-align: center;
+}
+
+.jr-section-head__lede {
+  box-sizing: border-box;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-lead);
+  font-weight: var(--t-lead-weight);
+  line-height: var(--t-lead-lh);
+  letter-spacing: normal;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}

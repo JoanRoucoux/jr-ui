@@ -59,3 +59,5 @@ Three specs in `projects/ui/src` fail the unit run on a violation:
 - `styles/tokens.css` declares no `@font-face`: `fonts.css` owns the font faces, so importing `tokens.css` alone downloads no font.
 - `.storybook/preview.css` sets only the body margin and background, like the design system previews: a font or color there would change inherited values and break the parity harness.
 - pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.
+- `title` is an input of `jr-section` and `jr-section-head`: bind it (`[title]="x"`), a static `title="x"` also renders the native tooltip attribute.
+- The `FluidStage` Gallery story inlines the DOM and CSS of HeroIntro and ContactIntro, which do not exist as entries yet, so that it matches the design system preview.
