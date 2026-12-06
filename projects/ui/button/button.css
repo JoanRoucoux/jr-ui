@@ -1,0 +1,57 @@
+.jr-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 14px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--t-btn);
+  font-weight: var(--t-btn-weight);
+  line-height: var(--t-btn-lh);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.jr-button.jr-button--solid {
+  border: 0 solid currentColor;
+  background: var(--white);
+  color: var(--text-on-white);
+}
+
+.jr-button.jr-button--glass {
+  color: var(--text-primary);
+}
+
+.jr-button.jr-button--solid:hover {
+  background: var(--solid-fill-hover);
+}
+
+.jr-button.jr-button--solid:active {
+  background: var(--solid-fill-active);
+}
+
+.jr-button.jr-button--glass:hover {
+  background: linear-gradient(140deg, var(--glass-fill-hover-from), var(--glass-fill-hover-to));
+}
+
+.jr-button.jr-button--glass:active {
+  background: linear-gradient(140deg, var(--glass-fill-active-from), var(--glass-fill-active-to));
+}
+
+.jr-button.jr-button--glass-dark:hover {
+  background: var(--glass-dark-fill-hover);
+}
+
+.jr-button.jr-button--glass-dark:active {
+  background: var(--glass-dark-fill-active);
+}
+
+.jr-button.jr-button--solid:focus-visible {
+  outline-color: var(--text-on-fluid);
+}

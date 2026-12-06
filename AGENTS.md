@@ -51,7 +51,7 @@ Three specs in `projects/ui/src` fail the unit run on a violation:
 
 ## Testing
 
-- Unit: Vitest through `ng test`, coverage thresholds 85 statements, 80 branches, 70 functions, 85 lines, stories excluded. They are still 0 in `angular.json`, so nothing is enforced until Task 3 restores them.
+- Unit: Vitest through `ng test`, coverage thresholds 85 statements, 80 branches, 70 functions, 85 lines, stories excluded. They are enforced in `angular.json`.
 - Storybook: every story runs in Chromium through the Vitest addon with `a11y.test: 'error'` and a focus ring guard (`.storybook/vitest.setup.ts`).
 
 ## Gotchas

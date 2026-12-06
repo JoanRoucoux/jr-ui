@@ -8,6 +8,11 @@ export const config: SheriffConfig = {
   },
   depRules: {
     root: ['component:*'],
+    'component:button': ['component:external-icon', 'component:fluid'],
+    'component:text-link': ['component:external-icon'],
+    'component:link-row': ['component:text-link'],
+    'component:badge': ['component:fluid'],
+    'component:tech-list': ['component:tech-badge'],
     'component:*': [],
   },
 };

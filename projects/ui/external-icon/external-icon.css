@@ -1,0 +1,32 @@
+.jr-external-icon * {
+  box-sizing: border-box;
+}
+
+.jr-external-icon {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jr-external-icon__label {
+  box-sizing: border-box;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
