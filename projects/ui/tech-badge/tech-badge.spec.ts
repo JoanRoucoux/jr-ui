@@ -54,4 +54,9 @@ describe('JrTechBadge', () => {
       'jr-tech-badge--sm',
     ]);
   });
+
+  it('should read the bare core attribute as true', async () => {
+    const { container } = await mount('<span jr-tech-badge icon="angular" core>Angular</span>');
+    expect(container.querySelector('span')!.className).toContain('jr-tech-badge--core');
+  });
 });

@@ -5,9 +5,11 @@ import {
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   inject,
   input,
+  numberAttribute,
   signal,
 } from '@angular/core';
 
@@ -109,8 +111,8 @@ export class JrFluidBackdrop {
   },
 })
 export class JrFluidHalo {
-  readonly animated = input(true);
-  readonly contained = input(false);
+  readonly animated = input(true, { transform: booleanAttribute });
+  readonly contained = input(false, { transform: booleanAttribute });
 
   protected readonly state = signal<JrFluidState>('pending');
   protected readonly classes = computed(() =>
@@ -174,7 +176,7 @@ export class JrFluidHalo {
   },
 })
 export class JrFluidText {
-  readonly index = input(0);
+  readonly index = input(0, { transform: numberAttribute });
 
   protected readonly state = signal<JrFluidState>('pending');
   protected readonly classes = computed(() =>

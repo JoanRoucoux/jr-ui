@@ -42,4 +42,9 @@ describe('JrTechList', () => {
   it('should throw without the required items input', async () => {
     await expect(render('<ul jr-tech-list></ul>', { imports: [JrTechList] })).rejects.toThrow(/NG0950/);
   });
+
+  it('should read the bare markCore attribute as true', async () => {
+    const { container } = await mount('<ul jr-tech-list [items]="items" markCore></ul>');
+    expect(container.querySelector('.jr-tech-badge--core')).not.toBeNull();
+  });
 });

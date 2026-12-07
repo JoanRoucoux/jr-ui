@@ -1,10 +1,10 @@
 import { render } from '@testing-library/angular';
 import { describe, expect, it } from 'vitest';
 
-import { type JrFact, JrFactSheet } from './fact-sheet';
+import { JrFactSheet, type JrFactSheetFact } from './fact-sheet';
 
 describe('JrFactSheet', () => {
-  const facts: JrFact[] = [
+  const facts: JrFactSheetFact[] = [
     { label: 'Place', value: 'Paris' },
     { label: 'Stack', value: 'Angular' },
   ];

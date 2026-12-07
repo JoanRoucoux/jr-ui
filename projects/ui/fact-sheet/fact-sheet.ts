@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, input } from '@angular/core';
 
-export type JrFact = {
+export type JrFactSheetFact = {
   label: string;
   value: string;
 };
@@ -20,5 +20,5 @@ export type JrFact = {
   host: { class: 'jr-fact-sheet jr-glass' },
 })
 export class JrFactSheet {
-  readonly facts = input.required<JrFact[]>();
+  readonly facts = input.required<JrFactSheetFact[]>();
 }

@@ -1,10 +1,10 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
 
-import { type JrFact, JrFactSheet } from './fact-sheet';
+import { JrFactSheet, type JrFactSheetFact } from './fact-sheet';
 
-type SheetArgs = { facts: JrFact[] };
+type SheetArgs = { facts: JrFactSheetFact[] };
 
-const FACTS: JrFact[] = [
+const FACTS: JrFactSheetFact[] = [
   { label: 'Mission actuelle', value: 'Caisse des Dépôts, depuis juin 2025' },
   { label: 'Expérience', value: '8 ans, dans le secteur bancaire' },
   { label: 'Lieu', value: 'Paris, télétravail possible' },

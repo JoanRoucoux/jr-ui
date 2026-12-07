@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
 
 import { JrTechBadge, type JrTechBadgeSize, type JrTechIcon } from '@joanroucoux/jr-ui/tech-badge';
 
@@ -28,7 +28,7 @@ export type JrTechListItem = {
 export class JrTechList {
   readonly items = input.required<JrTechListItem[]>();
   readonly size = input<JrTechBadgeSize>('md');
-  readonly markCore = input(false);
+  readonly markCore = input(false, { transform: booleanAttribute });
 
   protected readonly classes = computed(() =>
     this.size() === 'sm' ? 'jr-tech-list jr-tech-list--sm' : 'jr-tech-list',

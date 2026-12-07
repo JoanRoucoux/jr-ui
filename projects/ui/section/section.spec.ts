@@ -35,4 +35,11 @@ describe('JrSection', () => {
     expect(container.querySelector('section')).not.toHaveAttribute('title');
     expect(container.querySelector('h2')).toHaveTextContent('x');
   });
+
+  it('should read the index and level attributes as numbers', async () => {
+    const { container } = await render('<section jr-section title="x" lede="y" index="3" level="4"></section>', {
+      imports: [JrSection],
+    });
+    expect(container.querySelector('h4')).not.toBeNull();
+  });
 });

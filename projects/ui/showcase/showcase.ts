@@ -1,7 +1,16 @@
-import { Component, ElementRef, ViewEncapsulation, computed, input, linkedSignal, viewChildren } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewEncapsulation,
+  computed,
+  input,
+  linkedSignal,
+  numberAttribute,
+  viewChildren,
+} from '@angular/core';
 
 import { JrGlassCard } from '@joanroucoux/jr-ui/glass-card';
-import { type JrLink, JrLinkRow } from '@joanroucoux/jr-ui/link-row';
+import { JrLinkRow, type JrLinkRowItem } from '@joanroucoux/jr-ui/link-row';
 import { JrTechList, type JrTechListItem } from '@joanroucoux/jr-ui/tech-list';
 
 export type JrShowcaseLevel = 2 | 3 | 4 | 5 | 6;
@@ -131,13 +140,15 @@ export class JrShowcase {
   readonly mark = input.required<string>();
   readonly description = input.required<string>();
   readonly techs = input.required<JrTechListItem[]>();
-  readonly links = input.required<JrLink[]>();
+  readonly links = input.required<JrLinkRowItem[]>();
   readonly newTabLabel = input<string>();
   readonly screensLabel = input.required<string>();
   readonly url = input.required<string>();
   readonly screens = input.required<JrShowcaseScreen[]>();
   readonly defaultScreen = input<string>();
-  readonly level = input<JrShowcaseLevel>(3);
+  readonly level = input<JrShowcaseLevel, JrShowcaseLevel | `${JrShowcaseLevel}`>(3, {
+    transform: (value) => numberAttribute(value, 3) as JrShowcaseLevel,
+  });
 
   protected readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
   protected readonly panelId = computed(() => `${this.id()}-panel`);

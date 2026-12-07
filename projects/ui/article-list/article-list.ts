@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, input, numberAttribute } from '@angular/core';
 
 import { JrGlassCard } from '@joanroucoux/jr-ui/glass-card';
 import { JrTechList, type JrTechListItem } from '@joanroucoux/jr-ui/tech-list';
@@ -82,5 +82,7 @@ export class JrArticleList {
   readonly items = input.required<JrArticleListItem[]>();
   readonly readLabel = input.required<string>();
   readonly newTabLabel = input<string>();
-  readonly level = input<JrArticleListLevel>(3);
+  readonly level = input<JrArticleListLevel, JrArticleListLevel | `${JrArticleListLevel}`>(3, {
+    transform: (value) => numberAttribute(value, 3) as JrArticleListLevel,
+  });
 }

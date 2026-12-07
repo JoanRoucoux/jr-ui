@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, input, numberAttribute } from '@angular/core';
 
 import { JrSectionHead, type JrSectionHeadLevel } from '@joanroucoux/jr-ui/section-head';
 
@@ -16,6 +16,8 @@ import { JrSectionHead, type JrSectionHeadLevel } from '@joanroucoux/jr-ui/secti
 export class JrSection {
   readonly title = input.required<string>();
   readonly lede = input.required<string>();
-  readonly index = input.required<number>();
-  readonly level = input<JrSectionHeadLevel>(2);
+  readonly index = input.required<number, number | string>({ transform: numberAttribute });
+  readonly level = input<JrSectionHeadLevel, JrSectionHeadLevel | `${JrSectionHeadLevel}`>(2, {
+    transform: (value) => numberAttribute(value, 2) as JrSectionHeadLevel,
+  });
 }

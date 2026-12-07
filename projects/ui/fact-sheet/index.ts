@@ -1,1 +1,1 @@
-export { JrFactSheet, type JrFact } from './fact-sheet';
+export { JrFactSheet, type JrFactSheetFact } from './fact-sheet';

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, computed, input, numberAttribute } from '@angular/core';
 
 import { JrFigureTile } from '@joanroucoux/jr-ui/figure-tile';
 import { JrGlassCard } from '@joanroucoux/jr-ui/glass-card';
@@ -76,7 +76,9 @@ export class JrTimeline {}
 })
 export class JrTimelineItemMain {
   readonly titleId = input.required<string>();
-  readonly level = input.required<JrTimelineItemLevel>();
+  readonly level = input.required<JrTimelineItemLevel, JrTimelineItemLevel | `${JrTimelineItemLevel}`>({
+    transform: (value) => numberAttribute(value) as JrTimelineItemLevel,
+  });
   readonly role = input.required<string>();
   readonly issuer = input.required<string>();
   readonly date = input.required<string>();
@@ -123,7 +125,9 @@ export class JrTimelineItem {
   readonly details = input<JrTimelineItemDetails>();
   readonly techs = input<JrTechListItem[]>([]);
   readonly figures = input<JrTimelineItemFigure[]>([]);
-  readonly level = input<JrTimelineItemLevel>(3);
+  readonly level = input<JrTimelineItemLevel, JrTimelineItemLevel | `${JrTimelineItemLevel}`>(3, {
+    transform: (value) => numberAttribute(value, 3) as JrTimelineItemLevel,
+  });
 
   protected readonly titleId = computed(() => `timeline-item-title-${this.id()}`);
   protected readonly solo = computed(() => this.figures().length === 0);

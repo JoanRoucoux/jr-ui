@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewEncapsulation, computed, inject, input } from '@angular/core';
+import { Component, ElementRef, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 
 import { JrExternalIcon } from '@joanroucoux/jr-ui/external-icon';
 
@@ -23,7 +23,7 @@ export type JrButtonVariant = 'solid' | 'glass' | 'glass-dark';
 })
 export class JrButton {
   readonly variant = input<JrButtonVariant>('solid');
-  readonly external = input(false);
+  readonly external = input(false, { transform: booleanAttribute });
   readonly newTabLabel = input<string>();
 
   private readonly isAnchor = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'A';

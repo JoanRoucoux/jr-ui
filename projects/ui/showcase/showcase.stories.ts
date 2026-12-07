@@ -1,4 +1,4 @@
-import type { JrLink } from '@joanroucoux/jr-ui/link-row';
+import type { JrLinkRowItem } from '@joanroucoux/jr-ui/link-row';
 import type { JrTechListItem } from '@joanroucoux/jr-ui/tech-list';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
 
@@ -10,7 +10,7 @@ type ShowcaseArgs = {
   mark: string;
   description: string;
   techs: JrTechListItem[];
-  links: JrLink[];
+  links: JrLinkRowItem[];
   newTabLabel: string;
   screensLabel: string;
   url: string;
@@ -70,7 +70,7 @@ const TECHS: JrTechListItem[] = [
   { id: 'postgresql', label: 'PostgreSQL', icon: 'postgresql' },
 ];
 
-const LINKS: JrLink[] = [
+const LINKS: JrLinkRowItem[] = [
   { label: 'Code du back', href: 'https://github.com/JoanRoucoux/cairn', external: true },
   { label: 'Code du front', href: 'https://github.com/JoanRoucoux/cairn-web', external: true },
   {

@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, computed, input, numberAttribute } from '@angular/core';
 
 export type JrCardGridColumns = 2 | 4;
 
@@ -10,7 +10,9 @@ export type JrCardGridColumns = 2 | 4;
   host: { '[class]': 'classes()' },
 })
 export class JrCardGrid {
-  readonly columns = input<JrCardGridColumns>(2);
+  readonly columns = input<JrCardGridColumns, JrCardGridColumns | `${JrCardGridColumns}`>(2, {
+    transform: (value) => numberAttribute(value, 2) as JrCardGridColumns,
+  });
 
   protected readonly classes = computed(() => `jr-card-grid jr-card-grid--${this.columns()}`);
 }

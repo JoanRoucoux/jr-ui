@@ -32,4 +32,9 @@ describe('JrTextLink', () => {
     const { container } = await mount('<a jr-text-link describedBy="hint" href="#a">Code</a>');
     expect(container.querySelector('a')).toHaveAttribute('aria-describedby', 'hint');
   });
+
+  it('should read the bare external attribute as true', async () => {
+    const { container } = await mount('<a jr-text-link external href="https://example.com">Code</a>');
+    expect(container.querySelector('a')).toHaveAttribute('target', '_blank');
+  });
 });

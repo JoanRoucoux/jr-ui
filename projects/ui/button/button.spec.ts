@@ -64,4 +64,11 @@ describe('JrButton', () => {
     expect(container.querySelector('svg')).not.toBeNull();
     expect(container.querySelector('.jr-external-icon__label')).toBeNull();
   });
+
+  it('should read the bare external attribute as true', async () => {
+    const { container } = await mount('<a jr-button external href="https://example.com">Docs</a>');
+    const link = container.querySelector('a')!;
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.querySelector('svg')).not.toBeNull();
+  });
 });

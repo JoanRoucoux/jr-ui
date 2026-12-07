@@ -15,4 +15,9 @@ describe('JrCardGrid', () => {
     const { container } = await render('<div jr-card-grid [columns]="4"></div>', { imports: [JrCardGrid] });
     expect(container.querySelector('div')!.className).toBe('jr-card-grid jr-card-grid--4');
   });
+
+  it('should read the columns attribute as a number', async () => {
+    const { container } = await render('<div jr-card-grid columns="4"></div>', { imports: [JrCardGrid] });
+    expect(container.querySelector('div')!.className).toBe('jr-card-grid jr-card-grid--4');
+  });
 });

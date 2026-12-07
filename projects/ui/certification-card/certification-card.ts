@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, computed, input, numberAttribute } from '@angular/core';
 
 import { JrExternalIcon } from '@joanroucoux/jr-ui/external-icon';
 import { JrGlassCard } from '@joanroucoux/jr-ui/glass-card';
@@ -59,7 +59,9 @@ export class JrCertificationCard {
   readonly date = input.required<string>();
   readonly verify = input<JrCertificationVerify>();
   readonly newTabLabel = input<string>();
-  readonly level = input<JrCertificationCardLevel>(3);
+  readonly level = input<JrCertificationCardLevel, JrCertificationCardLevel | `${JrCertificationCardLevel}`>(3, {
+    transform: (value) => numberAttribute(value, 3) as JrCertificationCardLevel,
+  });
 
   protected readonly titleId = computed(() => `certification-title-${this.id()}`);
 }

@@ -17,24 +17,24 @@ typing a size. The font files ship in `styles/fonts` and are declared by `styles
 
 ## Styles
 
-- Display: `t-display` (156px, the hero name only), `t-contact` (92px), `t-h2` (64px, section titles), `t-h3` (28px,
+- Display: `jr-t-display` (156px, the hero name only), `jr-t-contact` (92px), `jr-t-h2` (64px, section titles), `jr-t-h3` (28px,
   card titles).
-- Text: `t-role` (26px, 500), `t-lead` (19px, the lede), `t-pitch` (18px), `t-body` (17px), `t-btn` (16px, 600),
-  `t-small` (15px, dates and tech badges), `t-badge` (14px, 500).
+- Text: `jr-t-role` (26px, 500), `jr-t-lead` (19px, the lede), `jr-t-pitch` (18px), `jr-t-body` (17px), `jr-t-btn` (16px, 600),
+  `jr-t-small` (15px, dates and tech badges), `jr-t-badge` (14px, 500).
 
 Four sizes are fluid: `--t-display` clamp(60px, 10.6vw, 156px), `--t-contact` clamp(44px, 6.4vw, 92px), `--t-h2`
 clamp(40px, 5vw, 64px) and `--t-role` clamp(19px, 1.9vw, 26px).
 
 ## Do
 
-- Use `t-h2` through the fluid text for a section title.
-- Use `t-lead` in `--text-secondary` for one line under it.
+- Use `jr-t-h2` through the fluid text for a section title.
+- Use `jr-t-lead` in `--text-secondary` for one line under it.
 - Keep proper typography and accents in every sample.
 - Await `document.fonts.load` before measuring text.
 
 ## Don't
 
-- Use `t-display` anywhere but the hero name.
+- Use `jr-t-display` anywhere but the hero name.
 - Set the display weight below 800 or drop the optical size.
 - Use `--font-wordmark` for anything but the wordmark next to its mark.
 - Make skill names huge and fluid-filled.

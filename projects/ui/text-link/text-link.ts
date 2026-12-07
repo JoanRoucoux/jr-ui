@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
 
 import { JrExternalIcon } from '@joanroucoux/jr-ui/external-icon';
 
@@ -21,7 +21,7 @@ import { JrExternalIcon } from '@joanroucoux/jr-ui/external-icon';
   },
 })
 export class JrTextLink {
-  readonly external = input(false);
+  readonly external = input(false, { transform: booleanAttribute });
   readonly describedBy = input<string>();
   readonly newTabLabel = input<string>();
 }

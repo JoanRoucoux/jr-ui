@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, input, numberAttribute } from '@angular/core';
 
 import { JrGlassCard } from '@joanroucoux/jr-ui/glass-card';
 import { JrTechList, type JrTechListItem } from '@joanroucoux/jr-ui/tech-list';
@@ -48,5 +48,7 @@ export type JrSkillRow = {
 })
 export class JrSkillRows {
   readonly rows = input.required<JrSkillRow[]>();
-  readonly level = input<JrSkillRowsLevel>(3);
+  readonly level = input<JrSkillRowsLevel, JrSkillRowsLevel | `${JrSkillRowsLevel}`>(3, {
+    transform: (value) => numberAttribute(value, 3) as JrSkillRowsLevel,
+  });
 }

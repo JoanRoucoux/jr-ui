@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
 
 import { JR_TECH_ICONS, type JrTechIcon } from './tech-icons';
 
@@ -18,7 +18,7 @@ export type JrTechBadgeSize = 'md' | 'sm';
 })
 export class JrTechBadge {
   readonly icon = input<JrTechIcon>();
-  readonly core = input(false);
+  readonly core = input(false, { transform: booleanAttribute });
   readonly size = input<JrTechBadgeSize>('md');
 
   protected readonly src = computed(() => {
