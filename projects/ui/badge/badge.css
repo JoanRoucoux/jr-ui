@@ -10,7 +10,7 @@
   font-weight: var(--t-badge-weight);
   line-height: var(--t-badge-lh);
   letter-spacing: normal;
-  text-align: start;
+  text-align: inherit;
 }
 
 .jr-badge__text {

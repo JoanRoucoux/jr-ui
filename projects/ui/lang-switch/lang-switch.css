@@ -9,7 +9,7 @@
   opacity: var(--jr-lang-switch-opacity, 1);
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 400;
+  font-weight: inherit;
   line-height: calc(1.25 / 0.875);
   letter-spacing: normal;
   color: inherit;
