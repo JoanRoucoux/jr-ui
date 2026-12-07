@@ -155,7 +155,7 @@
 .jr-showcase .jr-showcase__dot {
   box-sizing: border-box;
   display: block;
-  flex: none;
+  flex: 0 1 auto;
   width: 10px;
   height: 10px;
   border-radius: 50%;
