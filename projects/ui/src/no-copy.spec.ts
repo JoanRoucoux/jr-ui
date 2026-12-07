@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { LIB_ROOT, readText } from './guards.spec-helper';
 
-const FORBIDDEN = /Joan|Roucoux|Cairn|nouvel onglet/;
+const FORBIDDEN = /joan|roucoux|cairn|nouvel onglet|joanroucoux.fr|mentions-legales|competences|projets/i;
 const NON_ASCII = /[^\t\n\r -~]/;
 const PACKAGE_SPECIFIER = /(['"])@joanroucoux\/jr-ui[^'"]*\1/g;
 
@@ -24,6 +24,13 @@ describe('library sources carry no copy', () => {
   it('lets a package import through', () => {
     expect(hasCopy("import { JrButton } from '@joanroucoux/jr-ui/button';")).toBe(false);
   });
+
+  it.each(['cairn', 'joanroucoux.fr', '/mentions-legales', 'Competences', 'projets'])(
+    'rejects %s in any case',
+    (word) => {
+      expect(hasCopy(`export const route = '${word}';`)).toBe(true);
+    },
+  );
 
   it('rejects a forbidden name', () => {
     expect(hasCopy("export const label = 'Cairn';")).toBe(true);

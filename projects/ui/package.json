@@ -32,7 +32,9 @@
   "dependencies": {
     "tslib": "2.9.1"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "./styles/*.css"
+  ],
   "exports": {
     "./styles/*": {
       "default": "./styles/*"

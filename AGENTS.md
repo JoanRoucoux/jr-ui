@@ -33,11 +33,13 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 - Root classes go through `host: { '[class]': 'classes()' }` (a `computed()`), so the DOM equals the design system DOM element for element.
 - Every design system prop is a signal input with the same name, type and default. `children` is the default `<ng-content>`. A prop holding a node is a named slot, filled with `data-slot="<name>"` or `ngProjectAs`. `as`, `href`, `type`, `onClick` and `target` are not inputs: they are the host element, its native attributes and native events. `external` stays an input and binds `target="_blank"` and `rel="noopener"` on an anchor host.
 - Inputs named like native attributes (`title`, `id`, `role`, `value`) are neutralized on the host with `[attr.x]: 'null'`, so a static attribute does not leak a tooltip or an ordinal.
+- `navigate` is a non visual entry (no component, no CSS). `JrNavPill`, `JrFooterBar`, `JrLangSwitch` and `JrLinkRow` call the optional `JR_NAVIGATE` handler on a plain click of an internal anchor (the `href` stays in the DOM). The site wires it with `provideJrNavigate(() => { const router = inject(Router); return (url) => router.navigateByUrl(url); })`. The library depends on no router.
 - Consumers import `styles/fonts.css`, `styles/tokens.css` and `styles/base.css`. No Tailwind is needed.
 
 ## Conventions
 
 - Class `Jr<Name>`, standalone, signal `input()`, `input.required()` and `model()` only, no decorators, default change detection (do not add `ChangeDetectionStrategy.OnPush`), `styleUrl: './<entry>.css'`.
+- Boolean inputs carry `transform: booleanAttribute` and numeric ones (`index`, `level`, `columns`) `numberAttribute`, so a bare or string attribute works. Exported types are named `Jr` plus the design system type name.
 - `ViewEncapsulation.None` on every component, with every class under the `jr-` namespace.
 - `<entry>.css` is the design system CSS byte for byte, the concatenation of the stylesheets of that entry. Prettier ignores it (`.prettierignore`). It is changed only together with the design system, never by hand to restyle.
 - Library styles read only tokens that exist in `styles/tokens.css` or `styles/base.css`.
@@ -80,11 +82,13 @@ The first release needs a one-time bootstrap, because npm only accepts a trusted
 
 ## Gotchas
 
-- The three guards. `css-scope.spec.ts`: every class starts with `jr-`, every selector starts with a class compound, every block belongs to a component class exported by its entry (`jr-glass` and `jr-glass-dark` are shared from `base.css`), which keeps `ViewEncapsulation.None` from leaking into a consumer. `tokens-use.spec.ts`: every `var(--x)` in component CSS and `base.css` is declared in `tokens.css` or `base.css`. `no-copy.spec.ts`: no non-ASCII character and none of the forbidden words in library `.ts` and `.css` files.
+- The three guards. `css-scope.spec.ts`: every class starts with `jr-`, every selector starts with a class compound, every block belongs to a component class exported by its entry (`jr-glass` and `jr-glass-dark` are shared from `base.css`), which keeps `ViewEncapsulation.None` from leaking into a consumer. `tokens-use.spec.ts`: every `var(--x)` in component CSS and `base.css` is declared in `tokens.css` or `base.css`. `no-copy.spec.ts`: no non-ASCII character and none of the forbidden words (case insensitive, routes and French words included) in library `.ts` and `.css` files.
 - Component CSS must not be edited without the design system: the DOM and CSS are compared with the design system, and a local edit makes the library drift from it. Change the design system first, then copy its CSS.
 - `styles/tokens.css` declares no `@font-face`: `fonts.css` owns the font faces, so importing `tokens.css` alone downloads no font. Its `url(./fonts/...)` paths are relative to the file, so keep it out of a CSS `@import` chain that does not rebase them.
 - `.storybook/preview.css` sets only the body margin and background, like the design system previews: a font or color there would change inherited values and break the comparison with the design system.
 - Storybook `cssMinify: false` (`.storybook/main.ts`) exists because the minifier folds `calc()` and the comparison with the design system would show a sub pixel difference: do not undo it.
 - The NavPill Gallery scopes axe `landmark-unique` to one nav because the design system preview itself renders two navs with the same label.
 - pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.
+- Component CSS is unlayered, so a Tailwind utility on a jr host loses for every property the component sets (margin, padding, display, width): put layout on a wrapper or in site CSS with a higher specificity. `hidden` on a host with an explicit `display` only works through a `[hidden] { display: none !important }` rule in the consumer (Tailwind preflight has one).
+- `projects/ui/LICENSE` is a copy of the root `LICENSE`, because ng-packagr refuses an asset outside the project root: `license.spec.ts` fails when they differ.
 - `pnpm-workspace.yaml` `allowBuilds` is required for native postinstall scripts (esbuild, ...): do not remove it.
