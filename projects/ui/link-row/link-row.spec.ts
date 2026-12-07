@@ -1,10 +1,11 @@
+import { provideJrNavigate } from '@joanroucoux/jr-ui/navigate';
 import { type RenderResult, render } from '@testing-library/angular';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { type JrLink, JrLinkRow } from './link-row';
+import { JrLinkRow, type JrLinkRowItem } from './link-row';
 
 describe('JrLinkRow', () => {
-  const links: JrLink[] = [
+  const links: JrLinkRowItem[] = [
     { label: 'Back', href: 'https://example.com/back', external: true },
     { label: 'Front', href: '#front', describedBy: 'hint' },
   ];
@@ -43,5 +44,56 @@ describe('JrLinkRow', () => {
 
   it('should throw without the required links input', async () => {
     await expect(render('<p jr-link-row></p>', { imports: [JrLinkRow] })).rejects.toThrow(/NG0950/);
+  });
+
+  it('should route a plain click through the navigate handler', async () => {
+    const handler = vi.fn();
+    const routed = await render('<p jr-link-row [links]="links"></p>', {
+      imports: [JrLinkRow],
+      componentProperties: {
+        links: [
+          { label: 'Local', href: '/local#part' },
+          { label: 'Out', href: 'https://example.com/', external: true },
+        ],
+      },
+      providers: [provideJrNavigate(() => handler)],
+    });
+    const anchor = Array.from(routed.container.querySelectorAll('a')).find((a) => a.textContent?.includes('Local'))!;
+    expect(anchor.getAttribute('href')).toBe('/local#part');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    anchor.dispatchEvent(event);
+    expect(handler).toHaveBeenCalledExactlyOnceWith('/local#part');
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('should keep native navigation without the navigate handler', async () => {
+    const native = await render('<p jr-link-row [links]="links"></p>', {
+      imports: [JrLinkRow],
+      componentProperties: {
+        links: [
+          { label: 'Local', href: '/local#part' },
+          { label: 'Out', href: 'https://example.com/', external: true },
+        ],
+      },
+    });
+    const nativeAnchor = Array.from(native.container.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Local'),
+    )!;
+    const nativeEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    nativeAnchor.dispatchEvent(nativeEvent);
+    expect(nativeEvent.defaultPrevented).toBe(false);
+  });
+
+  it('should leave an external link to the browser', async () => {
+    const handler = vi.fn();
+    const { container } = await render('<p jr-link-row [links]="links"></p>', {
+      imports: [JrLinkRow],
+      componentProperties: { links: [{ label: 'Out', href: 'https://example.com/', external: true }] },
+      providers: [provideJrNavigate(() => handler)],
+    });
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    container.querySelector('a')!.dispatchEvent(event);
+    expect(handler).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
   });
 });

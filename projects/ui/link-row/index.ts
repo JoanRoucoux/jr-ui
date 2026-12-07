@@ -1,1 +1,1 @@
-export { JrLinkRow, type JrLink } from './link-row';
+export { JrLinkRow, type JrLinkRowItem } from './link-row';

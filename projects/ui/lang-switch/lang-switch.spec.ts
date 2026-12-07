@@ -1,5 +1,6 @@
+import { provideJrNavigate } from '@joanroucoux/jr-ui/navigate';
 import { type RenderResult, render } from '@testing-library/angular';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { JrLangSwitch } from './lang-switch';
 
@@ -53,5 +54,43 @@ describe('JrLangSwitch', () => {
 
   it('should throw without the required inputs', async () => {
     await expect(render('<div jr-lang-switch></div>', { imports: [JrLangSwitch] })).rejects.toThrow(/NG0950/);
+  });
+
+  it('should route a plain click through the navigate handler', async () => {
+    const handler = vi.fn();
+    const routed = await render('<div jr-lang-switch label="L" current="fr" [links]="links"></div>', {
+      imports: [JrLangSwitch],
+      componentProperties: {
+        links: [
+          { code: 'fr', href: '/', name: 'Francais' },
+          { code: 'en', href: '/en', name: 'English' },
+        ],
+      },
+      providers: [provideJrNavigate(() => handler)],
+    });
+    const anchor = Array.from(routed.container.querySelectorAll('a')).find((a) => a.textContent?.includes('English'))!;
+    expect(anchor.getAttribute('href')).toBe('/en');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    anchor.dispatchEvent(event);
+    expect(handler).toHaveBeenCalledExactlyOnceWith('/en');
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('should keep native navigation without the navigate handler', async () => {
+    const native = await render('<div jr-lang-switch label="L" current="fr" [links]="links"></div>', {
+      imports: [JrLangSwitch],
+      componentProperties: {
+        links: [
+          { code: 'fr', href: '/', name: 'Francais' },
+          { code: 'en', href: '/en', name: 'English' },
+        ],
+      },
+    });
+    const nativeAnchor = Array.from(native.container.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('English'),
+    )!;
+    const nativeEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    nativeAnchor.dispatchEvent(nativeEvent);
+    expect(nativeEvent.defaultPrevented).toBe(false);
   });
 });

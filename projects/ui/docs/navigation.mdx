@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Navigation" />
+
+# Navigation
+
+The nav pill, the language switch, the footer bar and the link row render plain anchors from data, with the `href` kept
+in the DOM so a prerendered page stays navigable without JavaScript. In an application with a router, a click on one of
+these anchors would otherwise reload the document.
+
+The `@joanroucoux/jr-ui/navigate` entry lets the application take over. Provide a handler once, and a plain click on an
+internal library anchor calls it with the `href` as written in the data, after `preventDefault()`.
+
+```ts
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { provideJrNavigate } from '@joanroucoux/jr-ui/navigate';
+
+export const appConfig = {
+  providers: [
+    provideJrNavigate(() => {
+      const router = inject(Router);
+      return (url) => router.navigateByUrl(url);
+    }),
+  ],
+};
+```
+
+## What is handed over
+
+- A primary click with no ctrl, meta, shift or alt key, on an anchor with no `target` and a relative `href`.
+- Never a middle click, a modified click, an external link (`target="_blank"`), an absolute url (`https:`, `mailto:`) or
+  an event already prevented. Those keep the native behavior.
+- Without the provider nothing changes: every anchor navigates natively.
+
+The library depends on no router: the token is optional and has no default provider.
+
+## Reference mirror
+
+The design system React reference needs nothing for this: the mirror compares inputs only, and the handler is an
+injection token, not an input.

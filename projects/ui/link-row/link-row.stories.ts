@@ -1,10 +1,10 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
 
-import { type JrLink, JrLinkRow } from './link-row';
+import { JrLinkRow, type JrLinkRowItem } from './link-row';
 
-type RowArgs = { links: JrLink[]; newTabLabel: string };
+type RowArgs = { links: JrLinkRowItem[]; newTabLabel: string };
 
-const LINKS: JrLink[] = [
+const LINKS: JrLinkRowItem[] = [
   { label: 'Code du back', href: 'https://example.com/back', external: true },
   { label: 'Code du front', href: 'https://example.com/front', external: true },
   { label: 'Storybook', href: 'https://example.com/storybook', external: true },

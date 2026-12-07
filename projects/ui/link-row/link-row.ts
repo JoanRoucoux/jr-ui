@@ -1,8 +1,9 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, inject, input } from '@angular/core';
 
+import { JR_NAVIGATE, jrNavigateOnClick } from '@joanroucoux/jr-ui/navigate';
 import { JrTextLink } from '@joanroucoux/jr-ui/text-link';
 
-export type JrLink = {
+export type JrLinkRowItem = {
   label: string;
   href: string;
   external?: boolean;
@@ -20,6 +21,7 @@ export type JrLink = {
         [external]="link.external ?? false"
         [href]="link.href"
         [newTabLabel]="newTabLabel()"
+        (click)="navigate($event)"
         >{{ link.label }}</a
       >
     }
@@ -29,6 +31,12 @@ export type JrLink = {
   host: { class: 'jr-link-row' },
 })
 export class JrLinkRow {
-  readonly links = input.required<JrLink[]>();
+  private readonly navigateHandler = inject(JR_NAVIGATE, { optional: true });
+
+  protected navigate(event: MouseEvent): void {
+    jrNavigateOnClick(event, this.navigateHandler);
+  }
+
+  readonly links = input.required<JrLinkRowItem[]>();
   readonly newTabLabel = input<string>();
 }

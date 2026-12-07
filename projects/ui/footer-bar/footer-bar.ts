@@ -1,4 +1,6 @@
-import { Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, inject, input } from '@angular/core';
+
+import { JR_NAVIGATE, jrNavigateOnClick } from '@joanroucoux/jr-ui/navigate';
 
 export type JrFooterBarLink = {
   label: string;
@@ -14,12 +16,14 @@ export type JrFooterBarLink = {
     </p>
     <p class="jr-footer-bar__nav">
       @for (link of links(); track link.href + link.label) {
-        <a class="jr-footer-bar__link" [href]="link.href">{{ link.label }}</a>
+        <a class="jr-footer-bar__link" [href]="link.href" (click)="navigate($event)">{{ link.label }}</a>
       }
     </p>
     <p class="jr-footer-bar__legal">
       <span>{{ owner() }}</span>
-      <a class="jr-footer-bar__link jr-footer-bar__link--legal" [href]="legal().href">{{ legal().label }}</a>
+      <a class="jr-footer-bar__link jr-footer-bar__link--legal" [href]="legal().href" (click)="navigate($event)">{{
+        legal().label
+      }}</a>
     </p>
   `,
   styleUrl: './footer-bar.css',
@@ -27,6 +31,12 @@ export type JrFooterBarLink = {
   host: { class: 'jr-footer-bar jr-glass-dark', '[attr.role]': 'null' },
 })
 export class JrFooterBar {
+  private readonly navigateHandler = inject(JR_NAVIGATE, { optional: true });
+
+  protected navigate(event: MouseEvent): void {
+    jrNavigateOnClick(event, this.navigateHandler);
+  }
+
   readonly name = input.required<string>();
   readonly role = input.required<string>();
   readonly links = input.required<JrFooterBarLink[]>();

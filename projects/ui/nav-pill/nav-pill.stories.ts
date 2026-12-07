@@ -47,6 +47,7 @@ const meta: Meta<NavPillArgs> = {
           '#### Accessibility',
           '',
           '* A `nav` landmark named by `label`, and real anchors.',
+          '* In a routed application, provide `provideJrNavigate(() => { const router = inject(Router); return (url) => router.navigateByUrl(url); })` from `@joanroucoux/jr-ui/navigate` so a plain click routes instead of reloading. See Foundations/Navigation.',
           '* From 900px down only the first two links remain, from 360px down only the first, so keep the first link to the most useful section.',
         ].join('\n'),
       },

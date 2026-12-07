@@ -1,5 +1,6 @@
+import { provideJrNavigate } from '@joanroucoux/jr-ui/navigate';
 import { type RenderResult, render } from '@testing-library/angular';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { JrFooterBar } from './footer-bar';
 
@@ -52,5 +53,39 @@ describe('JrFooterBar', () => {
 
   it('should throw without the required inputs', async () => {
     await expect(render('<footer jr-footer-bar></footer>', { imports: [JrFooterBar] })).rejects.toThrow(/NG0950/);
+  });
+
+  it('should route a plain click through the navigate handler', async () => {
+    const handler = vi.fn();
+    const routed = await render(
+      '<footer jr-footer-bar name="N" role="R" owner="O" [links]="links" [legal]="legal"></footer>',
+      {
+        imports: [JrFooterBar],
+        componentProperties: { links: [{ label: 'Top', href: '#top' }], legal: { label: 'Legal', href: '/legal' } },
+        providers: [provideJrNavigate(() => handler)],
+      },
+    );
+    const anchor = Array.from(routed.container.querySelectorAll('a')).find((a) => a.textContent?.includes('Legal'))!;
+    expect(anchor.getAttribute('href')).toBe('/legal');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    anchor.dispatchEvent(event);
+    expect(handler).toHaveBeenCalledExactlyOnceWith('/legal');
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('should keep native navigation without the navigate handler', async () => {
+    const native = await render(
+      '<footer jr-footer-bar name="N" role="R" owner="O" [links]="links" [legal]="legal"></footer>',
+      {
+        imports: [JrFooterBar],
+        componentProperties: { links: [{ label: 'Top', href: '#top' }], legal: { label: 'Legal', href: '/legal' } },
+      },
+    );
+    const nativeAnchor = Array.from(native.container.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Legal'),
+    )!;
+    const nativeEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    nativeAnchor.dispatchEvent(nativeEvent);
+    expect(nativeEvent.defaultPrevented).toBe(false);
   });
 });

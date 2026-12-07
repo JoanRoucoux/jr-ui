@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export const LIB_ROOT = join(process.cwd(), 'projects', 'ui');
 
-const NON_ENTRY_FOLDERS = new Set(['src', 'styles', 'docs']);
+const NON_ENTRY_FOLDERS = new Set(['src', 'styles', 'docs', 'navigate']);
 
 export const readText = (path: string): string => readFileSync(path, 'utf8');
 
