@@ -60,4 +60,29 @@ describe('JrProjectCard', () => {
       }),
     ).rejects.toThrow(/NG0950/);
   });
+
+  it('should not make the title focusable by default', async () => {
+    const { container } = await mount();
+    expect(container.querySelector('h3')).not.toHaveAttribute('tabindex');
+  });
+
+  it('should make the title programmatically focusable and focus it on demand', async () => {
+    const { container, fixture } = await render(
+      `<jr-project-card #card id="alpha" title="Alpha" description="About" focusableTitle [techs]="techs" [links]="links" level="4" />`,
+      { imports: [JrProjectCard], componentProperties: { techs, links } },
+    );
+    const title = container.querySelector('h4')!;
+    expect(title).toHaveAttribute('tabindex', '-1');
+    expect(title).toHaveAttribute('id', 'project-title-alpha');
+    const card = fixture.debugElement.children[0]!.componentInstance as JrProjectCard;
+    card.focusTitle();
+    expect(document.activeElement).toBe(title);
+  });
+
+  it('should ignore focusTitle when the title is not focusable', async () => {
+    const { container, fixture } = await mount();
+    const card = fixture.debugElement.children[0]!.componentInstance as JrProjectCard;
+    card.focusTitle();
+    expect(document.activeElement).not.toBe(container.querySelector('h3'));
+  });
 });

@@ -1,5 +1,5 @@
 import { JrCardGrid } from '@joanroucoux/jr-ui/card-grid';
-import type { JrLink } from '@joanroucoux/jr-ui/link-row';
+import type { JrLinkRowItem } from '@joanroucoux/jr-ui/link-row';
 import type { JrTechIcon } from '@joanroucoux/jr-ui/tech-badge';
 import type { JrTechListItem } from '@joanroucoux/jr-ui/tech-list';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
@@ -11,9 +11,10 @@ type CardArgs = {
   title: string;
   description: string;
   techs: JrTechListItem[];
-  links: JrLink[];
+  links: JrLinkRowItem[];
   newTabLabel: string;
   level: JrProjectCardLevel;
+  focusableTitle: boolean;
 };
 
 const TECH: Record<string, [string, JrTechIcon?]> = {
@@ -75,6 +76,7 @@ const meta: Meta<CardArgs> = {
           '',
           '* The title is a heading (level 3 unless `level` says otherwise) and every link is described by it.',
           '* External links announce the new tab text when `newTabLabel` is set.',
+          '* `focusableTitle` adds `tabindex="-1"` to the title, so focus can move to it after new cards are revealed: call `focusTitle()` or focus `#project-title-<id>`.',
         ].join('\n'),
       },
     },
@@ -84,7 +86,7 @@ const meta: Meta<CardArgs> = {
     template: `
       <div class="pc-wrap">
         <div jr-card-grid [columns]="2">
-          <jr-project-card [id]="id" [title]="title" [description]="description" [techs]="techs" [links]="links" [newTabLabel]="newTabLabel" [level]="level" />
+          <jr-project-card [id]="id" [title]="title" [description]="description" [techs]="techs" [links]="links" [newTabLabel]="newTabLabel" [level]="level" [focusableTitle]="focusableTitle" />
         </div>
       </div>
     `,
@@ -98,6 +100,7 @@ const meta: Meta<CardArgs> = {
     links: [{ label: 'Voir le code', href: CARDS[0]!.href, external: true }],
     newTabLabel: '(nouvel onglet)',
     level: 3,
+    focusableTitle: false,
   },
   argTypes: {
     id: { control: 'text', description: 'Builds the title id `project-title-<id>`, unique on the page.' },
@@ -107,6 +110,11 @@ const meta: Meta<CardArgs> = {
     links: { control: 'object', description: 'Links, each described by the title unless it brings its own.' },
     newTabLabel: { control: 'text', description: 'Visually hidden text added to external links.' },
     level: { control: 'inline-radio', options: [2, 3, 4, 5, 6], description: 'Heading level of the title.' },
+    focusableTitle: {
+      control: 'boolean',
+      description:
+        'Puts tabindex="-1" on the title so it can take focus from code, for example after revealing more cards. Focus it with `focusTitle()` on the component or `document.getElementById("project-title-<id>")`.',
+    },
   },
 };
 
