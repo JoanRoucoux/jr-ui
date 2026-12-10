@@ -1,0 +1,93 @@
+.jr-hero-intro {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-lh);
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--text-on-fluid);
+}
+
+.jr-hero-intro > * {
+  animation: jr-hero-intro-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--jr-hero-intro-step, 0) * 90ms + 150ms);
+}
+
+.jr-hero-intro > :nth-child(2) {
+  --jr-hero-intro-step: 1;
+}
+
+.jr-hero-intro > :nth-child(3) {
+  --jr-hero-intro-step: 2;
+}
+
+.jr-hero-intro > :nth-child(4) {
+  --jr-hero-intro-step: 3;
+}
+
+.jr-hero-intro > :nth-child(5) {
+  --jr-hero-intro-step: 4;
+}
+
+.jr-hero-intro .jr-hero-intro__name {
+  box-sizing: border-box;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: var(--t-display-weight);
+  line-height: var(--t-display-lh);
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 96;
+  color: inherit;
+}
+
+.jr-hero-intro .jr-hero-intro__role {
+  box-sizing: border-box;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  font-size: var(--t-role);
+  font-weight: var(--t-role-weight);
+  line-height: var(--t-role-lh);
+  letter-spacing: -0.01em;
+}
+
+.jr-hero-intro .jr-hero-intro__pitch {
+  box-sizing: border-box;
+  max-width: 54ch;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: var(--t-pitch);
+  font-weight: var(--t-pitch-weight);
+  line-height: var(--t-pitch-lh);
+  color: var(--text-on-fluid-pitch);
+  text-wrap: pretty;
+}
+
+.jr-hero-intro .jr-hero-intro__actions {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+@keyframes jr-hero-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

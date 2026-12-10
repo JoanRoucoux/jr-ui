@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Overview" />
+
+# JR UI
+
+Glass cards on a lavender page, framed by a dark fluid. JR UI is the Angular component library of the joanroucoux.fr
+site, published as `@joanroucoux/jr-ui`: the same components as the design system reference, one for one.
+
+## Get started
+
+Load the three style sheets once, in this order: `styles/fonts.css`, `styles/tokens.css` and `styles/base.css`. Then
+import a component from its own entry point, for example `@joanroucoux/jr-ui/button`.
+
+Components are attribute components: they sit on the element the reference renders as its root, for example
+`button[jr-button]`, and they carry no copy. Every label, URL, image and accessible name is an input.
+
+## Visual foundations
+
+- **Two sides of one edge.** The page is `--surface-page` with text in `--text-primary` and `--text-secondary`. The hero
+  and the contact block are the dark fluid on `--surface-fluid`, with `--text-on-fluid` text. They meet on a sharp
+  wave, never a long fade.
+- **One glass material** for every card (`jr-glass`, a 140deg white gradient from 52% to 20%, a blur, a white border, a
+  soft blue shadow). On the fluid the material is dark glass (`jr-glass-dark`).
+- **Accent gradient** (`--accent`, blue to magenta) in three places only: the ring around the core stack badges, the
+  bullet dots of the timeline and the figures of the figure tile. Never a flat accent, never a background wash.
+- **Type**: Bricolage Grotesque 800 for titles, Geist for everything else, Rubik 700 for the wordmark only. See
+  Typography.
+- **Rhythm**: a container of 1160px, `--section-gap` between blocks, `--head-gap` from a title to its content,
+  `--card-gap` between cards, `--card-pad` inside a card. Radii `--radius-l`, `--radius-m`, `--radius-s` and
+  `--radius-pill`.
+- **Motion** is the fluid and the pulsing availability dot. Hover and pressed feedback change colors only.
+
+## Class naming
+
+Every component root carries `jr-<name>`, its parts `jr-<name>__<part>` and its variants `jr-<name>--<variant>`. The
+only other global classes are `jr-glass`, `jr-glass-dark`, `jr-display` and the `t-*` type styles.
+
+## Don'ts
+
+- A pastel fluid.
+- A sheet sliding over a full-screen hero.
+- Huge fluid-filled skill words.
+- Plain column lists: skills are glass rows.
+- An oversized contact block.
+- Visible seams between the dark and the light side.
+- Hover tilt, moving badges, or a check icon ending the timeline.

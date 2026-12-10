@@ -1,0 +1,10 @@
+node_modules
+/.angular
+/coverage
+/dist
+/storybook-static
+
+pnpm-lock.yaml
+
+CHANGELOG.md
+/projects/ui/*/*.css

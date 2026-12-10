@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Three families and a fixed set of styles named `t-*`. Every style is a set of custom properties in `styles/tokens.css`:
+`--t-<style>` for the size, `--t-<style>-lh` and `--t-<style>-weight`. Components read these properties instead of
+typing a size. The font files ship in `styles/fonts` and are declared by `styles/fonts.css`.
+
+## Families
+
+- `--font-display`: Bricolage Grotesque, weight 800, tracking -0.025em, optical size 96. The `jr-display` class sets
+  all of it.
+- `--font-sans`: Geist, for everything else.
+- `--font-wordmark`: Rubik 700, only for the wordmark in the showcase title.
+
+## Styles
+
+- Display: `jr-t-display` (156px, the hero name only), `jr-t-contact` (92px), `jr-t-h2` (64px, section titles), `jr-t-h3` (28px,
+  card titles).
+- Text: `jr-t-role` (26px, 500), `jr-t-lead` (19px, the lede), `jr-t-pitch` (18px), `jr-t-body` (17px), `jr-t-btn` (16px, 600),
+  `jr-t-small` (15px, dates and tech badges), `jr-t-badge` (14px, 500).
+
+Four sizes are fluid: `--t-display` clamp(60px, 10.6vw, 156px), `--t-contact` clamp(44px, 6.4vw, 92px), `--t-h2`
+clamp(40px, 5vw, 64px) and `--t-role` clamp(19px, 1.9vw, 26px).
+
+## Do
+
+- Use `jr-t-h2` through the fluid text for a section title.
+- Use `jr-t-lead` in `--text-secondary` for one line under it.
+- Keep proper typography and accents in every sample.
+- Await `document.fonts.load` before measuring text.
+
+## Don't
+
+- Use `jr-t-display` anywhere but the hero name.
+- Set the display weight below 800 or drop the optical size.
+- Use `--font-wordmark` for anything but the wordmark next to its mark.
+- Make skill names huge and fluid-filled.

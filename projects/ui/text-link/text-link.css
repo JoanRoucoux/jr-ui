@@ -1,0 +1,26 @@
+.jr-text-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 0 solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: var(--t-small-lh);
+  letter-spacing: normal;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jr-text-link:hover {
+  opacity: 0.72;
+}
+
+.jr-text-link:active {
+  opacity: 0.55;
+}

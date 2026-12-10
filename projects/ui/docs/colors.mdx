@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Seven primitives, then semantic tokens that components read. Only the semantic names appear in component CSS. The
+library ships them in `styles/tokens.css`.
+
+## Primitives
+
+- `--ground` #efeff7: the lavender light side.
+- `--ink` #15153f: titles and running text on the page and on glass.
+- `--soft` #4a4a75: ledes, descriptions, dates.
+- `--night` #04041a: the dark side and the fluid fallback without WebGL.
+- `--white` #ffffff: text on the fluid, white buttons.
+- `--blue` #2a3bff and `--magenta` #e01e8c: the two ends of the accent gradient and the colors of the fluid ribbons.
+
+## Semantic tokens
+
+- Surfaces: `--surface-page` (ground), `--surface-fluid` (night).
+- Text: `--text-primary`, `--text-secondary`, `--text-on-fluid`, `--text-on-white`, and the fluid variants
+  `--text-on-fluid-pitch`, `--text-on-fluid-muted`, `--text-on-fluid-quiet`.
+- Lines: `--line-subtle` (dividers), `--line-timeline`, `--line-faint` (logo ring, hover fills), `--line-on-fluid`.
+- Accent: `--accent-from`, `--accent-to`, composed into `--accent` (120deg).
+- Glass: `--glass-fill-from`, `--glass-fill-to` and their hover and active steps, `--glass-border`, `--glass-dark-fill`
+  with its hover and active steps, `--glass-dark-border`, plus the component fills (`--glass-nav-fill`,
+  `--glass-chip-fill`, `--glass-well`, `--glass-fiche`).
+- Buttons: `--solid-fill-hover` and `--solid-fill-active`, the white solid button's hover and pressed fills.
+- Status: `--status-available` (#22c55e) and `--status-away` (#f59e0b) for the availability dot of the badge, with
+  their `-pulse` and `-pulse-end` rings.
+- Fluid halo: `--halo-blue`, `--halo-magenta`, `--halo-blue-low`, `--halo-violet`.
+
+There is one theme, `light`: the dark side is a surface, not a theme.
+
+## Do
+
+- Put ink on ground and on glass.
+- Use `--text-secondary` for the lede under a title.
+- Keep text on the fluid white: `--text-on-fluid` over `--surface-fluid`.
+- Use blue and magenta as a gradient pair, from `--accent`.
+
+## Don't
+
+- Pick a flat accent out of the gradient (a blue link, a magenta icon).
+- Use a pastel fluid or a gradient wash behind a card.
+- Type a hex or rgba literal in a component: add or reuse a token.
+- Use `--soft` on the fluid: its contrast is too low on night.
