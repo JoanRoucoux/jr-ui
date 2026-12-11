@@ -27,6 +27,7 @@
   letter-spacing: -0.025em;
   font-variation-settings: 'opsz' 96;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .jr-certification-card .jr-certification-card__footer {
@@ -55,10 +56,18 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 0;
+  padding: 2px 0;
   font-weight: 600;
   color: inherit;
   text-decoration: none;
+}
+
+.jr-certification-card .jr-certification-card__verify:hover {
+  opacity: 0.72;
+}
+
+.jr-certification-card .jr-certification-card__verify:active {
+  opacity: 0.55;
 }
 
 @media (max-width: 520px) {

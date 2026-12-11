@@ -183,3 +183,33 @@ export const Gallery: Story = {
     styles: STYLES,
   }),
 };
+
+const HUES: Record<string, number> = { dashboard: 210, allocation: 150, holding: 30 };
+
+const RESPONSIVE_SCREENS: JrShowcaseScreen[] = SCREENS.map((screen) => {
+  const hue = HUES[screen.id] ?? 210;
+  return {
+    ...screen,
+    desktop: {
+      ...screen.desktop,
+      srcset: [480, 960, 1440].map((width) => `${picture(width, width * 0.625, hue)} ${width}w`).join(', '),
+      sizes: '(min-width: 900px) 760px, 90vw',
+    },
+    mobile: {
+      ...screen.mobile,
+      srcset: [1, 2].map((ratio) => `${picture(390 * ratio, 844 * ratio, hue)} ${ratio}x`).join(', '),
+    },
+  };
+});
+
+export const Responsive: Story = {
+  args: { screens: RESPONSIVE_SCREENS },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Each image can carry `srcset` and `sizes`, so a phone downloads a small desktop screenshot and one density of the phone screenshot. Without them the plain `src` is used. `width` and `height` default to 1440 by 900 and 390 by 844.',
+      },
+    },
+  },
+};

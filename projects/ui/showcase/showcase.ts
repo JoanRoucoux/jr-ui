@@ -18,6 +18,10 @@ export type JrShowcaseLevel = 2 | 3 | 4 | 5 | 6;
 export type JrShowcaseImage = {
   src: string;
   alt: string;
+  srcset?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
 };
 
 export type JrShowcaseScreen = {
@@ -107,10 +111,12 @@ export type JrShowcaseScreen = {
               <img
                 class="jr-showcase__shot"
                 decoding="async"
-                height="900"
                 loading="lazy"
-                width="1440"
                 [alt]="active.desktop.alt"
+                [attr.height]="active.desktop.height ?? 900"
+                [attr.sizes]="active.desktop.sizes ?? null"
+                [attr.srcset]="active.desktop.srcset ?? null"
+                [attr.width]="active.desktop.width ?? 1440"
                 [src]="active.desktop.src"
               />
             </div>
@@ -118,10 +124,12 @@ export type JrShowcaseScreen = {
               <img
                 class="jr-showcase__shot"
                 decoding="async"
-                height="844"
                 loading="lazy"
-                width="390"
                 [alt]="active.mobile.alt"
+                [attr.height]="active.mobile.height ?? 844"
+                [attr.sizes]="active.mobile.sizes ?? null"
+                [attr.srcset]="active.mobile.srcset ?? null"
+                [attr.width]="active.mobile.width ?? 390"
                 [src]="active.mobile.src"
               />
             </div>

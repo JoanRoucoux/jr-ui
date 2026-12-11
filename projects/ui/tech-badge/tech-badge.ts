@@ -1,6 +1,7 @@
-import { Component, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
+import { Component, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 
-import { JR_TECH_ICONS, type JrTechIcon } from './tech-icons';
+import { JR_TECH_ICON_BASE } from './tech-icon-base';
+import type { JrTechIcon } from './tech-icons';
 
 export type JrTechBadgeSize = 'md' | 'sm';
 
@@ -8,7 +9,7 @@ export type JrTechBadgeSize = 'md' | 'sm';
   selector: 'span[jr-tech-badge]',
   template: `
     @if (src(); as url) {
-      <img alt="" class="jr-tech-badge__icon" height="17" width="17" [src]="url" />
+      <img alt="" class="jr-tech-badge__icon" decoding="async" height="17" loading="lazy" width="17" [src]="url" />
     }
     <ng-content />
   `,
@@ -21,9 +22,14 @@ export class JrTechBadge {
   readonly core = input(false, { transform: booleanAttribute });
   readonly size = input<JrTechBadgeSize>('md');
 
+  readonly #base = inject(JR_TECH_ICON_BASE);
+
   protected readonly src = computed(() => {
     const icon = this.icon();
-    return icon ? JR_TECH_ICONS[icon] : null;
+    if (!icon) {
+      return null;
+    }
+    return `${this.#base.endsWith('/') ? this.#base : this.#base + '/'}${icon}.svg`;
   });
 
   protected readonly classes = computed(() =>

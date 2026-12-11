@@ -1,8 +1,8 @@
 .jr-nav-pill {
   --jr-lang-switch-gap: 0;
   --jr-lang-switch-decoration: none;
-  --jr-lang-switch-radius: 0;
-  --jr-lang-switch-item-padding: 10px 14px;
+  --jr-lang-switch-radius: var(--radius-pill);
+  --jr-lang-switch-item-padding: 9px 14px;
   --jr-lang-switch-hover: var(--line-faint);
   --jr-lang-switch-offset: var(--space-1);
   --jr-lang-switch-opacity: 0.7;

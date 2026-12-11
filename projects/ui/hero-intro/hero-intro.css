@@ -61,14 +61,14 @@
 
 .jr-hero-intro .jr-hero-intro__pitch {
   box-sizing: border-box;
-  max-width: 54ch;
+  max-width: 60ch;
   margin: var(--space-2) 0 0;
   padding: 0;
   font-size: var(--t-pitch);
   font-weight: var(--t-pitch-weight);
   line-height: var(--t-pitch-lh);
   color: var(--text-on-fluid-pitch);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .jr-hero-intro .jr-hero-intro__actions {

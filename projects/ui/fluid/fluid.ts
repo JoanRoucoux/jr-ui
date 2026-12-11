@@ -13,11 +13,13 @@ import {
   signal,
 } from '@angular/core';
 
-import { ATLAS_SIZE, fluidAtlas } from './internal/atlas';
-import { fluidLoop } from './internal/loop';
-import { createFluidSurface } from './internal/surface';
+import type { FluidSurface } from './internal/surface';
 
 export type JrFluidState = 'pending' | 'live' | 'flat';
+
+type FluidEngine = typeof import('./internal/engine');
+
+const loadEngine = (): Promise<FluidEngine> => import('./internal/engine');
 
 const BACKDROP_MAX_PIXEL_RATIO = 1.5;
 const BACKDROP_MAX_SIDE = 2000;
@@ -58,44 +60,55 @@ export class JrFluidBackdrop {
   #start(): void {
     const canvas = this.#host.querySelector('canvas')!;
     let alive = true;
+    let remove: (() => void) | undefined;
+    let surface: FluidSurface | undefined;
     const stop = (): void => {
       alive = false;
-      remove();
+      remove?.();
     };
-    const surface = createFluidSurface(canvas, () => {
-      this.state.set('flat');
+    this.#destroyRef.onDestroy(() => {
       stop();
+      surface?.dispose();
     });
-    if (!surface) {
-      this.state.set('flat');
-      return;
-    }
-    const remove = fluidLoop().add({
-      element: this.#host,
-      draw: (seconds) => {
+    loadEngine().then(
+      (engine) => {
         if (!alive) {
           return;
         }
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
-        const scale = Math.min(
-          Math.min(devicePixelRatio, BACKDROP_MAX_PIXEL_RATIO),
-          BACKDROP_MAX_SIDE / Math.max(width, height, 1),
-        );
-        const bufferWidth = Math.max(2, Math.round(width * scale));
-        const bufferHeight = Math.max(2, Math.round(height * scale));
-        if (canvas.width !== bufferWidth || canvas.height !== bufferHeight) {
-          canvas.width = bufferWidth;
-          canvas.height = bufferHeight;
+        const created = engine.createFluidSurface(canvas, () => {
+          this.state.set('flat');
+          stop();
+        });
+        if (!created) {
+          this.state.set('flat');
+          return;
         }
-        surface.draw(bufferWidth, bufferHeight, { seconds, edge: this.edge(), scale });
-        this.state.set('live');
+        surface = created;
+        remove = engine.fluidLoop().add({
+          element: this.#host,
+          draw: (seconds) => {
+            if (!alive) {
+              return;
+            }
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            const scale = Math.min(
+              Math.min(devicePixelRatio, BACKDROP_MAX_PIXEL_RATIO),
+              BACKDROP_MAX_SIDE / Math.max(width, height, 1),
+            );
+            const bufferWidth = Math.max(2, Math.round(width * scale));
+            const bufferHeight = Math.max(2, Math.round(height * scale));
+            if (canvas.width !== bufferWidth || canvas.height !== bufferHeight) {
+              canvas.width = bufferWidth;
+              canvas.height = bufferHeight;
+            }
+            created.draw(bufferWidth, bufferHeight, { seconds, edge: this.edge(), scale });
+            this.state.set('live');
+          },
+        });
       },
-    });
-    this.#destroyRef.onDestroy(() => {
-      stop();
-      surface.dispose();
-    });
+      () => this.state.set('flat'),
+    );
   }
 }
 
@@ -131,36 +144,49 @@ export class JrFluidHalo {
         return;
       }
       let alive = true;
-      const release = fluidAtlas().retain();
+      let remove: (() => void) | undefined;
+      let release: (() => void) | undefined;
       const stop = (): void => {
         alive = false;
-        remove();
+        remove?.();
       };
-      const remove = fluidLoop().add({
-        element: this.#host,
-        draw: (seconds) => {
+      onCleanup(() => {
+        stop();
+        release?.();
+      });
+      loadEngine().then(
+        (engine) => {
           if (!alive) {
             return;
           }
-          const height = Math.min(ATLAS_SIZE, Math.max(2, Math.round((HALO_WIDTH * innerHeight) / innerWidth)));
-          const source = fluidAtlas().render(HALO_WIDTH, height, { seconds, light: true });
-          if (!source) {
-            this.state.set('flat');
-            stop();
-            return;
-          }
-          if (canvas.width !== HALO_WIDTH || canvas.height !== height) {
-            canvas.width = HALO_WIDTH;
-            canvas.height = height;
-          }
-          context.drawImage(source, 0, ATLAS_SIZE - height, HALO_WIDTH, height, 0, 0, HALO_WIDTH, height);
-          this.state.set('live');
+          release = engine.fluidAtlas().retain();
+          remove = engine.fluidLoop().add({
+            element: this.#host,
+            draw: (seconds) => {
+              if (!alive) {
+                return;
+              }
+              const height = Math.min(
+                engine.ATLAS_SIZE,
+                Math.max(2, Math.round((HALO_WIDTH * innerHeight) / innerWidth)),
+              );
+              const source = engine.fluidAtlas().render(HALO_WIDTH, height, { seconds, light: true });
+              if (!source) {
+                this.state.set('flat');
+                stop();
+                return;
+              }
+              if (canvas.width !== HALO_WIDTH || canvas.height !== height) {
+                canvas.width = HALO_WIDTH;
+                canvas.height = height;
+              }
+              context.drawImage(source, 0, engine.ATLAS_SIZE - height, HALO_WIDTH, height, 0, 0, HALO_WIDTH, height);
+              this.state.set('live');
+            },
+          });
         },
-      });
-      onCleanup(() => {
-        stop();
-        release();
-      });
+        () => this.state.set('flat'),
+      );
     });
   }
 }
@@ -200,40 +226,44 @@ export class JrFluidText {
     }
     let alive = true;
     let remove: (() => void) | undefined;
-    const release = fluidAtlas().retain();
+    let release: (() => void) | undefined;
     const stop = (): void => {
       alive = false;
       remove?.();
     };
     this.#destroyRef.onDestroy(() => {
       stop();
-      release();
+      release?.();
     });
-    void document.fonts.ready.then(() => {
-      if (!alive) {
-        return;
-      }
-      remove = fluidLoop().add({
-        element: this.#host,
-        draw: (seconds) => {
-          if (!alive) {
-            return;
-          }
-          if (this.#paint(canvas, context, seconds)) {
-            this.state.set('live');
-          } else {
-            this.state.set('flat');
-            context.clearRect(0, 0, canvas.width, canvas.height);
-            stop();
-          }
-        },
-      });
-    });
+    Promise.all([loadEngine(), document.fonts.ready]).then(
+      ([engine]) => {
+        if (!alive) {
+          return;
+        }
+        release = engine.fluidAtlas().retain();
+        remove = engine.fluidLoop().add({
+          element: this.#host,
+          draw: (seconds) => {
+            if (!alive) {
+              return;
+            }
+            if (this.#paint(engine, canvas, context, seconds)) {
+              this.state.set('live');
+            } else {
+              this.state.set('flat');
+              context.clearRect(0, 0, canvas.width, canvas.height);
+              stop();
+            }
+          },
+        });
+      },
+      () => this.state.set('flat'),
+    );
   }
 
-  #paint(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D, seconds: number): boolean {
+  #paint(engine: FluidEngine, canvas: HTMLCanvasElement, context: CanvasRenderingContext2D, seconds: number): boolean {
     const heading = this.#host;
-    const source = fluidAtlas().render(TEXT_SOURCE_WIDTH, TEXT_SOURCE_HEIGHT, { seconds });
+    const source = engine.fluidAtlas().render(TEXT_SOURCE_WIDTH, TEXT_SOURCE_HEIGHT, { seconds });
     if (!source) {
       return false;
     }
@@ -251,7 +281,7 @@ export class JrFluidText {
 
     const blur = fontSize * ratio * TEXT_BLUR;
     const sourceX = (this.index() * 37) % 120;
-    const sourceY = ATLAS_SIZE - TEXT_SOURCE_HEIGHT;
+    const sourceY = engine.ATLAS_SIZE - TEXT_SOURCE_HEIGHT;
     context.globalCompositeOperation = 'source-over';
     context.clearRect(0, 0, width, height);
     context.imageSmoothingQuality = 'high';
