@@ -4,6 +4,7 @@ export type FluidLayer = {
 };
 
 const START_SECONDS = 40;
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 export class FluidLoop {
   still = false;
@@ -11,6 +12,7 @@ export class FluidLoop {
   readonly #layers = new Set<FluidLayer>();
   readonly #visible = new Set<Element>();
   #observer: IntersectionObserver | undefined;
+  #media: MediaQueryList | undefined;
   #frame = 0;
   #started = false;
 
@@ -21,9 +23,7 @@ export class FluidLoop {
     if (!observed) {
       this.#observer!.observe(layer.element);
     }
-    if (this.still) {
-      this.#schedule();
-    }
+    this.#sync();
     return () => {
       if (!this.#layers.delete(layer)) {
         return;
@@ -34,18 +34,34 @@ export class FluidLoop {
       }
       if (this.#layers.size === 0) {
         this.#stop();
+      } else if (!this.still) {
+        this.#sync();
       }
     };
   }
 
-  readonly #onWake = (): void => this.#schedule();
+  readonly #onResize = (): void => this.#schedule();
+
+  readonly #onVisibility = (): void => this.#sync();
+
+  readonly #onMotionChange = (event: { matches: boolean }): void => {
+    this.still = event.matches;
+    this.#cancel();
+    if (this.still) {
+      window.addEventListener('resize', this.#onResize);
+    } else {
+      window.removeEventListener('resize', this.#onResize);
+    }
+    this.#sync();
+  };
 
   #start(): void {
     if (this.#started) {
       return;
     }
     this.#started = true;
-    this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.#media = matchMedia(REDUCED_MOTION);
+    this.still = this.#media.matches;
     this.#observer = new IntersectionObserver((entries) => {
       const relevant = entries.filter(({ target }) => this.#uses(target));
       if (relevant.length === 0) {
@@ -58,15 +74,27 @@ export class FluidLoop {
           this.#visible.delete(target);
         }
       }
-      if (this.still) {
-        this.#schedule();
-      }
+      this.#sync();
     });
+    this.#media.addEventListener('change', this.#onMotionChange);
+    document.addEventListener('visibilitychange', this.#onVisibility);
     if (this.still) {
-      window.addEventListener('resize', this.#onWake);
-      document.addEventListener('visibilitychange', this.#onWake);
+      window.addEventListener('resize', this.#onResize);
+    }
+  }
+
+  #sync(): void {
+    if (!this.#started) {
+      return;
+    }
+    if (this.still) {
+      this.#schedule();
+      return;
+    }
+    if (!document.hidden && this.#visible.size > 0) {
+      this.#frame ||= requestAnimationFrame(this.#tick);
     } else {
-      this.#frame = requestAnimationFrame(this.#tick);
+      this.#cancel();
     }
   }
 
@@ -76,6 +104,13 @@ export class FluidLoop {
         this.#frame = 0;
         this.#drawVisible(START_SECONDS);
       });
+    }
+  }
+
+  #cancel(): void {
+    if (this.#frame) {
+      cancelAnimationFrame(this.#frame);
+      this.#frame = 0;
     }
   }
 
@@ -104,13 +139,14 @@ export class FluidLoop {
       return;
     }
     this.#started = false;
-    cancelAnimationFrame(this.#frame);
-    this.#frame = 0;
+    this.#cancel();
     this.#visible.clear();
     this.#observer!.disconnect();
     this.#observer = undefined;
-    window.removeEventListener('resize', this.#onWake);
-    document.removeEventListener('visibilitychange', this.#onWake);
+    this.#media!.removeEventListener('change', this.#onMotionChange);
+    this.#media = undefined;
+    window.removeEventListener('resize', this.#onResize);
+    document.removeEventListener('visibilitychange', this.#onVisibility);
   }
 }
 

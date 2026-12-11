@@ -47,6 +47,14 @@
   text-decoration: none;
 }
 
+.jr-article-list .jr-article-list__link:hover {
+  opacity: 0.72;
+}
+
+.jr-article-list .jr-article-list__link:active {
+  opacity: 0.55;
+}
+
 .jr-article-list .jr-article-list__sr {
   box-sizing: border-box;
   position: absolute;

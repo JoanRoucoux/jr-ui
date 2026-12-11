@@ -1,7 +1,7 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular-vite';
 
 import { JrTechBadge, type JrTechBadgeSize } from './tech-badge';
-import { JR_TECH_ICONS, type JrTechIcon } from './tech-icons';
+import { JR_TECH_ICON_IDS, type JrTechIcon } from './tech-icons';
 
 type BadgeArgs = { icon: JrTechIcon | undefined; core: boolean; size: JrTechBadgeSize; label: string };
 
@@ -18,6 +18,7 @@ const meta: Meta<BadgeArgs> = {
           '',
           '* Pass the resolved, translated label as the content.',
           '* Mark `core` only through a TechList with `markCore`, so the ring stays rare.',
+          '* Serve the icon files from `@joanroucoux/jr-ui/styles/tech` at `/tech/`, or provide another base with `provideJrTechIconBase(url)`.',
           '',
           '#### When not to use',
           '',
@@ -41,8 +42,9 @@ const meta: Meta<BadgeArgs> = {
   argTypes: {
     icon: {
       control: 'select',
-      options: [undefined, ...Object.keys(JR_TECH_ICONS)],
-      description: 'Key of JR_TECH_ICONS. No icon gives the plain look.',
+      options: [undefined, ...JR_TECH_ICON_IDS],
+      description:
+        'One of JR_TECH_ICON_IDS, resolved to a file named after the id under the icon base. No icon gives the plain look.',
     },
     core: { control: 'boolean', description: 'Gradient ring and heavier weight.' },
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'Compact size for cards.' },

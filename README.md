@@ -35,6 +35,16 @@ Load the three style sheets once, from the package `styles` folder. In an Angula
 
 `fonts.css` self-hosts the fonts with `url(./fonts/...)` paths relative to itself, so keep it out of a CSS `@import` chain that does not rebase them.
 
+The technology icons of TechBadge and TechList are SVG files, not part of the JavaScript. Copy them to the folder served at `/tech/` with an `assets` entry of `angular.json`:
+
+```json
+"assets": [
+  { "glob": "*.svg", "input": "node_modules/@joanroucoux/jr-ui/styles/tech", "output": "/tech" }
+]
+```
+
+To serve them from another path or host, call `provideJrTechIconBase('/assets/tech/')` (from `@joanroucoux/jr-ui/tech-badge`) in the application providers. Without the files the icons are missing and each badge keeps its label.
+
 ## Usage
 
 The package root exports nothing: import each component from its own entry point.

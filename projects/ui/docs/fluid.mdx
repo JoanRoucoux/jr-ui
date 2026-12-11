@@ -16,14 +16,19 @@ The fluid is one WebGL shader: blue and magenta ribbons on black. It is the iden
 
 All surfaces of a screen draw from one shared WebGL context and one animation loop, and only while they intersect the
 viewport. The loop starts with its first surface and stops (no pending animation frame, observer and listeners
-removed) when the last one is destroyed. Each backdrop loses its own WebGL context on destroy.
+removed) when the last one is destroyed. It also requests no frame while every surface is offscreen or the tab is
+hidden, and picks up again when one comes back. Each backdrop loses its own WebGL context on destroy.
+
+The WebGL engine is a separate chunk, loaded by a dynamic import in the browser after the first render. The server
+render touches no browser API and leaves `data-fluid="pending"`.
 
 ## States
 
 - `data-fluid="pending"`: before the first frame, same look as `flat`.
 - `data-fluid="live"`: the canvas is drawn.
 - `data-fluid="flat"`: no WebGL or a lost context. Background `--surface-fluid`, titles in plain `--text-primary`.
-- Reduced motion: exactly one frame, then nothing moves.
+- Reduced motion: exactly one frame, then nothing moves. The preference is observed live: switching it on stops the
+  loops, switching it off restarts them, with no reload.
 
 ## Tokens
 

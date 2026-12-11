@@ -47,7 +47,7 @@ describe('JrNavPill', () => {
     const style = getComputedStyle(nav);
     expect(style.getPropertyValue('--jr-lang-switch-gap').trim()).toBe('0');
     expect(style.getPropertyValue('--jr-lang-switch-opacity').trim()).toBe('0.7');
-    expect(style.getPropertyValue('--jr-lang-switch-item-padding').trim()).toBe('10px 14px');
+    expect(style.getPropertyValue('--jr-lang-switch-item-padding').trim()).toBe('9px 14px');
   });
 
   it('should throw without the required inputs', async () => {

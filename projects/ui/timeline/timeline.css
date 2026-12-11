@@ -100,6 +100,7 @@
   letter-spacing: normal;
   color: var(--text-primary);
   list-style: none;
+  text-wrap: pretty;
 }
 
 .jr-timeline-item .jr-timeline-item__point::before {
@@ -141,6 +142,14 @@
   color: var(--text-primary);
   cursor: pointer;
   list-style: none;
+}
+
+.jr-timeline-item .jr-timeline-item__summary:hover {
+  opacity: 0.72;
+}
+
+.jr-timeline-item .jr-timeline-item__summary:active {
+  opacity: 0.55;
 }
 
 .jr-timeline-item .jr-timeline-item__summary::-webkit-details-marker {

@@ -1,78 +1,7 @@
-import { type Mock, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FluidLoop, fluidLoop } from './loop';
-
-type Observer = {
-  callback: IntersectionObserverCallback;
-  observed: Element[];
-  disconnect: () => void;
-};
-
-type Harness = {
-  loop: FluidLoop;
-  frames: Map<number, FrameRequestCallback>;
-  cancel: Mock<(id: number) => boolean>;
-  observers: Observer[];
-  runFrame: (ms: number) => void;
-  report: (observer: Observer, target: Element, isIntersecting: boolean) => void;
-  matchMedia: Mock<() => { matches: boolean }>;
-};
-
-type TestLayer = { element: HTMLDivElement; draw: Mock<(seconds: number) => void> };
-
-const harness = (options: { reduced?: boolean; reportOnObserve?: boolean } = {}): Harness => {
-  const frames = new Map<number, FrameRequestCallback>();
-  let nextId = 1;
-  const cancel = vi.fn((id: number) => frames.delete(id));
-  const observers: Observer[] = [];
-  const report = (observer: Observer, target: Element, isIntersecting: boolean): void =>
-    observer.callback([{ target, isIntersecting } as IntersectionObserverEntry], {} as never);
-
-  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
-    frames.set(nextId, callback);
-    return nextId++;
-  });
-  vi.stubGlobal('cancelAnimationFrame', cancel);
-  const matchMedia = vi.fn(() => ({ matches: options.reduced ?? false }));
-  vi.stubGlobal('matchMedia', matchMedia);
-  vi.stubGlobal(
-    'IntersectionObserver',
-    class {
-      readonly #observer: Observer;
-      constructor(callback: IntersectionObserverCallback) {
-        this.#observer = { callback, observed: [], disconnect: vi.fn() as () => void };
-        observers.push(this.#observer);
-      }
-      observe(element: Element): void {
-        this.#observer.observed.push(element);
-        if (options.reportOnObserve ?? true) {
-          report(this.#observer, element, true);
-        }
-      }
-      unobserve(element: Element): void {
-        this.#observer.observed = this.#observer.observed.filter((e) => e !== element);
-      }
-      disconnect(): void {
-        this.#observer.disconnect();
-      }
-    },
-  );
-
-  const loop = new FluidLoop();
-  const runFrame = (ms: number): void => {
-    const pending = [...frames.values()];
-    frames.clear();
-    for (const run of pending) {
-      run(ms);
-    }
-  };
-  return { loop, frames, cancel, observers, runFrame, report, matchMedia };
-};
-
-const layer = (): TestLayer => ({
-  element: document.createElement('div'),
-  draw: vi.fn<(seconds: number) => void>(),
-});
+import { harness, layer, removers } from './loop.spec-helper';
 
 describe('FluidLoop', () => {
   beforeEach(() => {
@@ -80,6 +9,7 @@ describe('FluidLoop', () => {
   });
 
   afterEach(() => {
+    removers.splice(0).forEach((remove) => remove());
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -295,10 +225,10 @@ describe('FluidLoop', () => {
   });
 
   it('should restart and read the motion preference again after it stopped', () => {
-    const { loop, frames, matchMedia } = harness();
+    const { loop, frames, media } = harness();
     loop.add(layer())();
     expect(frames.size).toBe(0);
-    matchMedia.mockReturnValue({ matches: true });
+    media.matches = true;
     const a = layer();
     loop.add(a);
     expect(loop.still).toBe(true);
