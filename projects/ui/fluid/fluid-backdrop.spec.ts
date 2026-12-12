@@ -4,7 +4,7 @@ import { render } from '@testing-library/angular';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { JrFluidBackdrop } from './fluid';
-import { resetEnv, size, stubEnv } from './fluid.spec-helper';
+import { flush, resetEnv, size, stubEnv } from './fluid.spec-helper';
 
 afterEach(resetEnv);
 
@@ -21,6 +21,7 @@ describe('JrFluidBackdrop', () => {
       imports: [JrFluidBackdrop],
       componentProperties: { edge },
     });
+    await flush();
     const host = container.querySelector<HTMLElement>('.jr-fluid-backdrop')!;
     return { fixture, host, rerender, canvas: host.querySelector('canvas')! };
   };
@@ -120,6 +121,23 @@ describe('JrFluidBackdrop', () => {
     expect(env.gl['viewport']).toHaveBeenCalledTimes(1);
     expect(host).toHaveAttribute('data-fluid', 'live');
     expect(env.pending()).toBe(0);
+  });
+
+  it('should stop animating when reduced motion is switched on while the page is open', async () => {
+    const env = stubEnv();
+    const { fixture, canvas } = await mount();
+    size(canvas, 800, 400);
+    env.runFrame(0);
+    expect(env.pending()).toBe(1);
+    env.setReduced(true);
+    env.runFrame(16);
+    const drawn = env.gl['viewport']!.mock.calls.length;
+    env.runFrame(32);
+    expect(env.gl['viewport']).toHaveBeenCalledTimes(drawn);
+    env.setReduced(false);
+    env.runFrame(48);
+    expect(env.gl['viewport']!.mock.calls.length).toBeGreaterThan(drawn);
+    fixture.destroy();
   });
 
   it('should lose its context and leave no pending frame on destroy', async () => {

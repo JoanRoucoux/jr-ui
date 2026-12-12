@@ -76,6 +76,52 @@ describe('JrShowcase', () => {
     expect(phone).toHaveAttribute('height', '844');
   });
 
+  it('should add no srcset or sizes without them', async () => {
+    const { container } = await mount();
+    for (const img of Array.from(container.querySelectorAll('img.jr-showcase__shot'))) {
+      expect(img).not.toHaveAttribute('srcset');
+      expect(img).not.toHaveAttribute('sizes');
+    }
+  });
+
+  it('should render the responsive sources and the intrinsic size of each image', async () => {
+    const responsive: JrShowcaseScreen[] = [
+      {
+        id: 'r',
+        label: 'R',
+        desktop: {
+          src: 'r-1440.webp',
+          alt: 'desktop',
+          srcset: 'r-480.webp 480w, r-960.webp 960w, r-1440.webp 1440w',
+          sizes: '(min-width: 900px) 700px, 90vw',
+          width: 1440,
+          height: 800,
+        },
+        mobile: {
+          src: 'r-mobile.webp',
+          alt: 'mobile',
+          srcset: 'r-mobile-1x.webp 1x, r-mobile-2x.webp 2x',
+          width: 780,
+          height: 1688,
+        },
+      },
+    ];
+    const { container } = await render(
+      `<jr-showcase id="demo" title="Demo" mark="mark.svg" description="About" screensLabel="Screens" url="demo.example.com" [techs]="techs" [links]="links" [screens]="screens" />`,
+      { imports: [JrShowcase], componentProperties: { techs, links, screens: responsive } },
+    );
+    const desktop = container.querySelector('.jr-showcase__browser img')!;
+    expect(desktop).toHaveAttribute('srcset', 'r-480.webp 480w, r-960.webp 960w, r-1440.webp 1440w');
+    expect(desktop).toHaveAttribute('sizes', '(min-width: 900px) 700px, 90vw');
+    expect(desktop).toHaveAttribute('width', '1440');
+    expect(desktop).toHaveAttribute('height', '800');
+    const phone = container.querySelector('.jr-showcase__phone img')!;
+    expect(phone).toHaveAttribute('srcset', 'r-mobile-1x.webp 1x, r-mobile-2x.webp 2x');
+    expect(phone).not.toHaveAttribute('sizes');
+    expect(phone).toHaveAttribute('width', '780');
+    expect(phone).toHaveAttribute('height', '1688');
+  });
+
   it('should start on defaultScreen', async () => {
     const { container } = await mount('defaultScreen="b"');
     expect(tabs(container)[1]).toHaveAttribute('aria-selected', 'true');

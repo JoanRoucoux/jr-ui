@@ -4,7 +4,7 @@ import { render } from '@testing-library/angular';
 import { type Mock, afterEach, describe, expect, it, vi } from 'vitest';
 
 import { JrFluidHalo } from './fluid';
-import { resetEnv, stubEnv } from './fluid.spec-helper';
+import { flush, resetEnv, stubEnv } from './fluid.spec-helper';
 
 afterEach(resetEnv);
 
@@ -21,6 +21,7 @@ describe('JrFluidHalo', () => {
       `<div jr-fluid-halo [animated]="animated" [contained]="contained"></div>`,
       { imports: [JrFluidHalo], componentProperties: { animated, contained } },
     );
+    await flush();
     const host = container.querySelector<HTMLElement>('.jr-fluid-halo')!;
     return { fixture, host, rerender, canvas: host.querySelector('canvas')! };
   };

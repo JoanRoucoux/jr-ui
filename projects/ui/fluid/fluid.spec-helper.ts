@@ -7,6 +7,7 @@ import { FluidLoop } from './internal/loop';
 export type Env = {
   runFrame: (ms: number) => void;
   pending: () => number;
+  setReduced: (reduced: boolean) => void;
   loseContext: Mock;
   gl: Record<string, Mock>;
   context2d: Record<string, Mock | string>;
@@ -49,7 +50,17 @@ export const stubEnv = (options: { webgl?: boolean; context2d?: boolean; reduced
     return next++;
   });
   vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
-  vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
+  const media = {
+    matches: reduced,
+    listeners: new Set<(event: { matches: boolean }) => void>(),
+    addEventListener(_type: string, listener: (event: { matches: boolean }) => void): void {
+      media.listeners.add(listener);
+    },
+    removeEventListener(_type: string, listener: (event: { matches: boolean }) => void): void {
+      media.listeners.delete(listener);
+    },
+  };
+  vi.stubGlobal('matchMedia', () => media);
   vi.stubGlobal(
     'IntersectionObserver',
     class {
@@ -117,6 +128,10 @@ export const stubEnv = (options: { webgl?: boolean; context2d?: boolean; reduced
   return {
     runFrame,
     pending: () => [...frames.keys()].filter((id) => owned.has(id)).length,
+    setReduced: (value) => {
+      media.matches = value;
+      media.listeners.forEach((listener) => listener({ matches: value }));
+    },
     loseContext,
     gl,
     context2d: drawing,
@@ -130,6 +145,7 @@ export const size = (element: HTMLElement, width: number, height: number): void 
 };
 
 export const flush = async (): Promise<void> => {
+  await vi.dynamicImportSettled();
   await Promise.resolve();
   await Promise.resolve();
 };

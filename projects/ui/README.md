@@ -24,6 +24,16 @@ Load the three style sheets once, for example in the `styles` array of `angular.
 ]
 ```
 
+The technology icons of TechBadge and TechList are SVG files, not part of the JavaScript. Copy them to the folder served at `/tech/` with an `assets` entry of `angular.json`:
+
+```json
+"assets": [
+  { "glob": "*.svg", "input": "node_modules/@joanroucoux/jr-ui/styles/tech", "output": "/tech" }
+]
+```
+
+To serve them from another path or host, call `provideJrTechIconBase('/assets/tech/')` (from `@joanroucoux/jr-ui/tech-badge`) in the application providers. Without the files the icons are missing and each badge keeps its label.
+
 ## Usage
 
 The package root exports nothing. Each component folder is its own entry point, so your bundler only ships what you import:

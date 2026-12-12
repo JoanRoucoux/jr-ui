@@ -21,7 +21,7 @@ const config: StorybookConfig = {
         ],
       },
     }),
-  staticDirs: ['../public'],
+  staticDirs: ['../public', { from: '../projects/ui/styles/tech', to: '/tech' }],
   features: {
     sidebarOnboardingChecklist: false,
     menuOnboardingChecklist: false,

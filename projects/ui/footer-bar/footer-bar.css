@@ -23,9 +23,18 @@
 }
 
 .jr-footer-bar .jr-footer-bar__link {
+  padding: 2px 0;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+
+.jr-footer-bar .jr-footer-bar__link:hover {
+  opacity: 0.72;
+}
+
+.jr-footer-bar .jr-footer-bar__link:active {
+  opacity: 0.55;
 }
 
 .jr-footer-bar__who b {

@@ -36,6 +36,7 @@
   font-weight: var(--t-role-weight);
   line-height: var(--t-role-lh);
   letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 
 .jr-contact-intro .jr-contact-intro__actions {

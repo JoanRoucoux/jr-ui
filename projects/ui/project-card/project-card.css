@@ -22,6 +22,7 @@
   line-height: var(--t-body-lh);
   letter-spacing: normal;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 .jr-project-card .jr-project-card__techs {
