@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+Added:
+
+- TechBadge icons `modelcontextprotocol` (Model Context Protocol) and `openapiinitiative` (OpenAPI), from Simple Icons in their brand colours, shipped in `styles/tech/` like the others (40 icons).
+
 ## 0.2.0
 
 Breaking:
