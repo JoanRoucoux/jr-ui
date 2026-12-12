@@ -66,7 +66,7 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 ## Testing
 
 - Unit: Vitest through `ng test`, with template-string rendering and queries by role or label. Coverage thresholds are 85 statements, 80 branches, 70 functions, 85 lines, stories excluded, enforced in `angular.json`.
-- Storybook: every story runs in Chromium through the Vitest addon (`.storybook/vitest.config.mts`) with `a11y.test: 'error'` and a focus ring guard (`.storybook/vitest.setup.ts`) that fails a story listing every tabbable element with no visible outline.
+- Storybook: every story runs in Chromium through the Vitest addon (`.storybook/vitest.config.mts`) with `a11y.test: 'error'` and a focus ring guard (`.storybook/test-run.ts`, applied from `preview.ts` only during a test run: Storybook 11 forbids `setProjectAnnotations` in Vitest setup files) that fails a story listing every tabbable element with no visible outline.
 - Three guard specs in `projects/ui/src` fail the unit run on a violation: `css-scope.spec.ts`, `tokens-use.spec.ts` and `no-copy.spec.ts`. See Gotchas.
 
 ## Release

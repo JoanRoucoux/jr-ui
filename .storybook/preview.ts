@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/angular-vite';
 
 import '../projects/ui/styles/fonts.css';
 import './preview.css';
+import { testRunAnnotations } from './test-run';
 
 const preview: Preview = {
   parameters: {
@@ -14,6 +15,8 @@ const preview: Preview = {
     },
   },
   tags: ['autodocs'],
+  beforeEach: testRunAnnotations.beforeEach,
+  afterEach: testRunAnnotations.afterEach,
 };
 
 export default preview;
