@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository. See the [README](READM
 
 `@joanroucoux/jr-ui`: Angular 22 component library (`projects/ui`, standalone components, signals, prefix `jr`) that ports the joanroucoux.fr design system, developed and documented through Storybook, deployed to GitHub Pages (https://joanroucoux.github.io/jr-ui/). There is no application: Storybook is the only dev surface.
 
-Package manager: **pnpm** (version pinned in the `packageManager` field of package.json). Node 24 (`.nvmrc`).
+Package manager: **pnpm** (version pinned in the `packageManager` field of package.json). Node 26 (`.nvmrc`).
 
 ## Commands
 
@@ -91,7 +91,6 @@ The first release needs a one-time bootstrap, because npm only accepts a trusted
 - `.storybook/preview.css` sets only the body margin and background, like the design system previews: a font or color there would change inherited values and break the comparison with the design system.
 - Storybook `cssMinify: false` (`.storybook/main.ts`) exists because the minifier folds `calc()` and the comparison with the design system would show a sub pixel difference: do not undo it.
 - The NavPill Gallery scopes axe `landmark-unique` to one nav because the design system preview itself renders two navs with the same label.
-- pnpm 12 in front of the pinned pnpm 11 prints a banner on stdout that breaks the JSON read of `ng lint` when output is piped. Run through `npx pnpm@11.14.0` or without a pipe.
 - The fluid loop requests no frame while every surface is offscreen or the document is hidden, and follows `prefers-reduced-motion` through the media query `change` event. Specs that create a `FluidLoop` must remove their layers (`loop.spec.ts` does it in `afterEach`), because the loop listens on `document` and `window` and a leaked one reacts to the next spec events.
 - Component CSS is unlayered, so a Tailwind utility on a jr host loses for every property the component sets (margin, padding, display, width): put layout on a wrapper or in site CSS with a higher specificity. `hidden` on a host with an explicit `display` only works through a `[hidden] { display: none !important }` rule in the consumer (Tailwind preflight has one).
 - `projects/ui/LICENSE` is a copy of the root `LICENSE`, because ng-packagr refuses an asset outside the project root: `license.spec.ts` fails when they differ.
