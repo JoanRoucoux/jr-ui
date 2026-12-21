@@ -71,7 +71,7 @@ Components are attribute components on the element the design system renders as 
 
 ## Development
 
-Prerequisites: Node 24 (see `.nvmrc`) and pnpm. Run `pnpm install`, then `pnpm start` for Storybook on http://localhost:6006, the only development surface. The scripts, the architecture and the conventions are in [AGENTS.md](AGENTS.md).
+Prerequisites: Node 26 (see `.nvmrc`) and pnpm. Run `pnpm install`, then `pnpm start` for Storybook on http://localhost:6006, the only development surface. The scripts, the architecture and the conventions are in [AGENTS.md](AGENTS.md).
 
 ## License
 
