@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+Changed:
+
+- The package is built with the `@angular/build:library` builder instead of ng-packagr. Import paths, exports, style sheets and assets are unchanged.
+- `tslib` is no longer a dependency of the package, the published code never imported it.
+- The published `package.json` files also declare `types`, and the root one declares `main`.
+- The lazy Fluid engine chunk is renamed to `fesm2022/engine-<hash>.mjs`.
+
 ## 0.3.0
 
 Added:
