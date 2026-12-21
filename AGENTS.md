@@ -23,10 +23,10 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 
 ## Architecture
 
-- One folder per entry under `projects/ui/<entry>/`: `ng-package.json` (`{ "lib": { "entryFile": "index.ts" } }`), `index.ts`, `<entry>.ts`, `<entry>.css`, `<entry>.spec.ts`, `<entry>.stories.ts`.
+- One folder per entry under `projects/ui/<entry>/`, declared in the `exports` of `projects/ui/package.json` (`"./<entry>": "./<entry>/index.ts"`, which the library builder reads): `index.ts`, `<entry>.ts`, `<entry>.css`, `<entry>.spec.ts`, `<entry>.stories.ts`.
 - `projects/ui/src/public-api.ts` exports nothing. Consumers import `@joanroucoux/jr-ui/<entry>`.
 - Cross-entry imports go through `@joanroucoux/jr-ui/<entry>` (tsconfig `paths`), never `../`. Sheriff enforces it: `sheriff.config.ts` allows an entry to import another only through a line in `depRules`, added by the change that creates the import. Stories may import any entry (ESLint turns the dependency rule off for `*.stories.ts`).
-- `projects/ui/styles`: `tokens.css` (tokens then the type scale), `base.css` (foundations), `fonts.css` and `fonts/` (woff2 files with their OFL texts), `tech/` (one SVG per `JrTechIcon`, named `<id>.svg`). Shipped as ng-packagr assets and exported as `@joanroucoux/jr-ui/styles/*`.
+- `projects/ui/styles`: `tokens.css` (tokens then the type scale), `base.css` (foundations), `fonts.css` and `fonts/` (woff2 files with their OFL texts), `tech/` (one SVG per `JrTechIcon`, named `<id>.svg`). Shipped as library build assets and exported as `@joanroucoux/jr-ui/styles/*`.
 - `projects/ui/docs`: the MDX foundation pages.
 - Components are attribute components on the element the design system renders as root: `button[jr-button]`, `ul[jr-tech-list]`, `div[jr-section-head]`. A root tag that varies uses the bare attribute `[jr-<entry>]` and the consumer picks the element.
 - Exceptions are element components with a `display: contents` host, because Angular allows one component per element: `jr-external-icon` and the GlassCard rooted composites (`jr-project-card`, `jr-certification-card`, `jr-article-list`, `jr-skill-rows`, `jr-showcase`), which render a `jr-glass-card` inside.
@@ -93,5 +93,6 @@ The first release needs a one-time bootstrap, because npm only accepts a trusted
 - The NavPill Gallery scopes axe `landmark-unique` to one nav because the design system preview itself renders two navs with the same label.
 - The fluid loop requests no frame while every surface is offscreen or the document is hidden, and follows `prefers-reduced-motion` through the media query `change` event. Specs that create a `FluidLoop` must remove their layers (`loop.spec.ts` does it in `afterEach`), because the loop listens on `document` and `window` and a leaked one reacts to the next spec events.
 - Component CSS is unlayered, so a Tailwind utility on a jr host loses for every property the component sets (margin, padding, display, width): put layout on a wrapper or in site CSS with a higher specificity. `hidden` on a host with an explicit `display` only works through a `[hidden] { display: none !important }` rule in the consumer (Tailwind preflight has one).
-- `projects/ui/LICENSE` is a copy of the root `LICENSE`, because ng-packagr refuses an asset outside the project root: `license.spec.ts` fails when they differ.
+- `projects/ui/LICENSE` is a copy of the root `LICENSE`, shipped in the package: `license.spec.ts` fails when they differ.
+- An entry folder without its line in the `exports` of `projects/ui/package.json` gets no entry point in `dist/ui`, while Storybook and the unit tests still resolve it through the tsconfig `paths`: add the line with the folder.
 - `pnpm-workspace.yaml` `allowBuilds` is required for native postinstall scripts (esbuild, ...): do not remove it.

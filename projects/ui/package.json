@@ -1,6 +1,6 @@
 {
   "name": "@joanroucoux/jr-ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "JR UI: Angular components of the joanroucoux.fr design system.",
   "keywords": [
     "angular",
@@ -29,15 +29,42 @@
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0"
   },
-  "dependencies": {
-    "tslib": "2.9.1"
-  },
   "sideEffects": [
     "./styles/*.css"
   ],
   "exports": {
     "./styles/*": {
       "default": "./styles/*"
-    }
+    },
+    ".": "./src/public-api.ts",
+    "./article-list": "./article-list/index.ts",
+    "./badge": "./badge/index.ts",
+    "./button": "./button/index.ts",
+    "./card-grid": "./card-grid/index.ts",
+    "./certification-card": "./certification-card/index.ts",
+    "./contact-intro": "./contact-intro/index.ts",
+    "./container": "./container/index.ts",
+    "./external-icon": "./external-icon/index.ts",
+    "./fact-sheet": "./fact-sheet/index.ts",
+    "./figure-tile": "./figure-tile/index.ts",
+    "./fluid": "./fluid/index.ts",
+    "./fluid-stage": "./fluid-stage/index.ts",
+    "./footer-bar": "./footer-bar/index.ts",
+    "./glass-card": "./glass-card/index.ts",
+    "./hero-intro": "./hero-intro/index.ts",
+    "./lang-switch": "./lang-switch/index.ts",
+    "./link-row": "./link-row/index.ts",
+    "./logo-tile": "./logo-tile/index.ts",
+    "./nav-pill": "./nav-pill/index.ts",
+    "./navigate": "./navigate/index.ts",
+    "./project-card": "./project-card/index.ts",
+    "./section": "./section/index.ts",
+    "./section-head": "./section-head/index.ts",
+    "./showcase": "./showcase/index.ts",
+    "./skill-rows": "./skill-rows/index.ts",
+    "./tech-badge": "./tech-badge/index.ts",
+    "./tech-list": "./tech-list/index.ts",
+    "./text-link": "./text-link/index.ts",
+    "./timeline": "./timeline/index.ts"
   }
 }
